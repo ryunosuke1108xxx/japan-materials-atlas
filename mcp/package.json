@@ -1,0 +1,19 @@
+{
+  "name": "japan-materials-atlas-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --persist-to ../.wrangler/state --var PUBLISH_MODE:preview",
+    "dev:strict": "wrangler dev --port 8787 --persist-to ../.wrangler/state",
+    "types": "wrangler types",
+    "smoke": "node smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}

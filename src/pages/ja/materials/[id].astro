@@ -1,0 +1,9 @@
+---
+import MaterialCard from '../../../views/MaterialCard.astro';
+import { byType, type Entity } from '../../../lib/data';
+export function getStaticPaths() {
+  return byType('material').map((entity) => ({ params: { id: entity.id }, props: { entity } }));
+}
+const { entity } = Astro.props as { entity: Entity };
+---
+<MaterialCard lang="ja" entity={entity} />

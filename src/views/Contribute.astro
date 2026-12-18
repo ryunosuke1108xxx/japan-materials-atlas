@@ -1,0 +1,58 @@
+---
+// 訂正・追加の窓口（置き場だけ）。送信の仕組みはまだ作らない＝外部へは何も送らない。
+// 受付を始めるときは site.contribute を有効にし、受け口（外部フォーム等）は運営者が手で行う操作で決める。
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config.mjs';
+import { L, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const open = site.contribute?.enabled && site.contribute?.url;
+---
+<Base lang={lang} title={L(lang, '訂正・追加の窓口', 'Corrections and additions')}>
+  <h1>{L(lang, '訂正・追加の窓口', 'Corrections and additions')}</h1>
+  <p class="lede">{L(lang,
+    '設計者・宿のオーナー・素材の作り手の方から、誤りの訂正と、まだ載っていない情報の追加を受け付ける予定です。掲載料はかかりません。こちらから掲載のお知らせや営業の連絡はしません。',
+    'We plan to accept corrections and additions from architects, owners and makers. Listing is free. We do not send listing notices or sales messages.')}</p>
+  {!open && <p class="draft">{L(lang, '受付の仕組みは準備中です。いまはこのページから送ることはできません。', 'Submissions are not open yet. Nothing can be sent from this page.')}</p>}
+
+  <h2>{L(lang, '受け付ける予定のもの', 'What we will accept')}</h2>
+  <ul>
+    <li>{L(lang, '事実の誤り（設計者・竣工年・開業年・客室数・素材など）と、その根拠になる公開資料のURL', 'Factual errors (architect, years, rooms, materials) with a public source URL')}</li>
+    <li>{L(lang, '載っていない宿・設計者・素材・作り手の追加', 'Stays, architects, materials or makers we have missed')}</li>
+    <li>{L(lang, '設計者・作り手の公式ページへのリンクの追加', 'Links to the official pages of architects and makers')}</li>
+  </ul>
+  <h2>{L(lang, '受け付けないもの', 'What we will not accept')}</h2>
+  <ul>
+    <li>{L(lang, '有料の掲載・順位の変更', 'Paid listings or ranking changes')}</li>
+    <li>{L(lang, '個人の連絡先・私生活に関わる情報', 'Personal contact details or private information')}</li>
+    <li>{L(lang, '許諾のない写真・図面', 'Photos or drawings without permission')}</li>
+  </ul>
+  <h2>{L(lang, '受け付けたあと', 'After you submit')}</h2>
+  <p>{L(lang, '出典を開いて確かめ、確認日を付けてから反映します。確かめられない内容は載せません。', 'We open the source, check it, date the check, and only then publish. We do not publish what we cannot verify.')}</p>
+
+  <form class="mock" aria-label={L(lang, '入力欄の見本（送信できません）', 'Form preview (cannot be sent)')} onsubmit="return false">
+    <fieldset disabled>
+      <legend>{L(lang, '入力欄の見本（送信できません）', 'Form preview (cannot be sent)')}</legend>
+      <label>{L(lang, '対象のページ', 'Page')}<input name="about" id="about" /></label>
+      <label>{L(lang, '直したい点・足したい情報', 'What should change')}<textarea name="body" rows="4"></textarea></label>
+      <label>{L(lang, '根拠になる公開資料のURL', 'Public source URL')}<input name="source" type="url" /></label>
+      <label>{L(lang, 'あなたの立場（任意）', 'Your role (optional)')}
+        <select name="role"><option>{L(lang, '設計者', 'Architect')}</option><option>{L(lang, '宿の運営者', 'Owner / operator')}</option><option>{L(lang, '作り手・メーカー', 'Maker')}</option><option>{L(lang, 'その他', 'Other')}</option></select>
+      </label>
+      <button type="button">{L(lang, '送る（準備中）', 'Send (not yet available)')}</button>
+    </fieldset>
+  </form>
+</Base>
+<style>
+  .mock { margin-top: 32px; }
+  .mock fieldset { border: 1px solid var(--line); border-radius: var(--r-m); padding: 16px; display: grid; gap: 14px; max-width: 640px; }
+  .mock legend { font-size: 14px; color: var(--muted); padding: 0 6px; }
+  .mock label { display: grid; gap: 4px; font-size: 15px; font-weight: 600; }
+  .mock input, .mock textarea, .mock select { font: inherit; font-size: 16px; min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); color: var(--fg); }
+  .mock button { justify-self: start; min-height: 44px; padding: 0 16px; font: inherit; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+</style>
+<script>
+  const p = new URLSearchParams(location.search).get('about');
+  const el = document.getElementById('about') as HTMLInputElement | null;
+  if (p && el) el.value = p;
+</script>

@@ -1,0 +1,27 @@
+---
+// 詳細ページの上に置く要点の一覧（dl）。出典と確かさは下の「データと出典」の表で見る。
+interface Link { href: string; text: string; external?: boolean; note?: string }
+interface Item { label: string; text?: string | null; links?: Link[] }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+---
+<dl class="facts">
+  {items.filter((i) => i.text || i.links?.length).map((i) => (
+    <div>
+      <dt>{i.label}</dt>
+      <dd>
+        {i.text}
+        {i.links?.map((l, n) => (
+          <>{n > 0 && <span aria-hidden="true">・</span>}<a href={l.href} {...(l.external ? { rel: 'nofollow noopener noreferrer', target: '_blank' } : {})}>{l.text}</a>{l.note && <span class="note">（{l.note}）</span>}</>
+        ))}
+      </dd>
+    </div>
+  ))}
+</dl>
+<style>
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 32px; margin: 24px 0 8px; }
+  .facts div { border-top: 1px solid var(--line); padding: 10px 0 12px; }
+  .facts dt { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+  .facts dd { margin: 2px 0 0; font-size: 17px; }
+  .note { font-size: 14px; color: var(--muted); }
+</style>

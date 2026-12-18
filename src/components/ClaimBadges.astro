@@ -1,0 +1,9 @@
+---
+// 確かさのラベルと、AI下書き・人の確認前の印。
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; confidence: 'fact' | 'estimate' | 'speculation'; drafted_by: string; checked_by: string }
+const { lang, confidence, drafted_by, checked_by } = Astro.props;
+---
+<span class={`badge ${confidence}`}>{t(lang, `confidence.${confidence}`)}</span>
+{drafted_by === 'ai' && <span class="badge ai">{t(lang, 'badge.ai')}</span>}
+{checked_by !== 'human' && <span class="badge ai">{t(lang, 'badge.unchecked')}</span>}

@@ -1,0 +1,20 @@
+{
+  "$comment": "共有データの台帳。files の各ファイルは origin のリポジトリでだけ編集し、scripts/sync-shared.mjs で揃える。",
+  "files": {
+    "taxonomy.json": {
+      "origin": "japan-materials-atlas",
+      "sha256": "c02eec733373d0081300a56ddf77737b5ff684856b44de0fca4e1bee5f6fcb3b",
+      "updated_at": "2026-12-09"
+    },
+    "materials.draft.json": {
+      "origin": "japan-materials-atlas",
+      "sha256": "ac4affc4e866ef0a4bd4d5fbabe894fdb073139fbbb0edcf4922a32e41a6c3d5",
+      "updated_at": "2026-12-09"
+    },
+    "stay-material-links.draft.json": {
+      "origin": "architect-stays-japan",
+      "sha256": "e9f6e8483fb46434b63ce5fc6bc04ebc0950e95987ca4f59b7ca8f1a0744fd94",
+      "updated_at": "2026-12-09"
+    }
+  }
+}

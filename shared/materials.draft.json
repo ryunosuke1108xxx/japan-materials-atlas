@@ -1,0 +1,2315 @@
+{
+  "draft_version": 1,
+  "generated_by": "ai",
+  "generated_at": "2026-12-09T00:00:00Z",
+  "raw_files": [],
+  "$comment": "共有データ（素材・地域・作り手）。起点は japan-materials-atlas。AIの下書きで人の確認前。出典URLは調査役がWebFetchで開いて確かめたものだけ。",
+  "entity_types": [
+    {
+      "type": "material",
+      "label": "素材・技術",
+      "label_en": "Material / technique",
+      "description": "素材・工芸・新素材・製造技術・農産物など。分類は shared/taxonomy.json"
+    },
+    {
+      "type": "region",
+      "label": "地域",
+      "label_en": "Region",
+      "description": "都道府県（将来は産地・市町村も）"
+    },
+    {
+      "type": "maker",
+      "label": "作り手",
+      "label_en": "Maker",
+      "description": "メーカー・組合・工房・農家・団体（公開の事業者名だけ。個人の職人名は入れない）"
+    }
+  ],
+  "sources": [
+    {
+      "ref": "s1",
+      "url": "https://www.pref.nara.lg.jp/site/naranoki/about/",
+      "title": "奈良の木とは（奈良の木 公式サイト）",
+      "publisher": "奈良県",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s2",
+      "url": "https://www.rinya.maff.go.jp/j/kikaku/hakusyo/r1hakusyo_h/all/chap1_1_1.html",
+      "title": "令和元年度 森林及び林業の動向 第1章第1節",
+      "publisher": "林野庁",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s3",
+      "url": "https://www.rinya.maff.go.jp/chubu/kiso/morigatari/kisogoboku.html",
+      "title": "木曽五木",
+      "publisher": "林野庁 中部森林管理局",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s4",
+      "url": "https://clta.jp/clt/",
+      "title": "CLTとは",
+      "publisher": "一般社団法人 日本CLT協会",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s5",
+      "url": "https://www.mlit.go.jp/tagengo-db/en/R2-00787.html",
+      "title": "Cross-Laminated Timber（多言語解説文データベース）",
+      "publisher": "観光庁",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s6",
+      "url": "https://www.dreamnews.jp/press/0000256295",
+      "title": "焼杉ウォールパネル取り扱い開始のプレスリリース",
+      "publisher": "ナカムラ・コーポレーション（DreamNews掲載）",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s7",
+      "url": "https://www.mlit.go.jp/tagengo-db/R1-00696.html",
+      "title": "姫路城（多言語解説文データベース）",
+      "publisher": "観光庁",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s8",
+      "url": "https://www2.city.kyoto.lg.jp/somu/rekishi/fm/nenpyou/htmlsheet/toshi18.html",
+      "title": "都市史18 聚楽第と御土居",
+      "publisher": "京都市",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s9",
+      "url": "https://kougeihin.jp/craft/0903/",
+      "title": "美濃和紙",
+      "publisher": "一般財団法人 伝統的工芸品産業振興協会（伝統工芸 青山スクエア）",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s10",
+      "url": "https://www.kankou-gifu.jp/spot/detail_3044.html",
+      "title": "美濃和紙",
+      "publisher": "岐阜県観光連盟",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s11",
+      "url": "https://www.pref.aichi.jp/sangyoshinko/jibasangyo/industry/_sansyugawara.html",
+      "title": "三州瓦",
+      "publisher": "愛知県",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s12",
+      "url": "https://www.city.utsunomiya.lg.jp/sangyo/sangyo/1035004/ziba/1006777.html",
+      "title": "大谷石",
+      "publisher": "宇都宮市",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s13",
+      "url": "https://www.maff.go.jp/j/shokusan/gi_act/register/0008/index.html",
+      "title": "くまもと県産い草（GI登録）",
+      "publisher": "農林水産省",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s14",
+      "url": "https://www.rinya.maff.go.jp/j/tokuyou/take/syurui.html",
+      "title": "主な竹の種類",
+      "publisher": "林野庁",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s15",
+      "url": "https://www.mlit.go.jp/tagengo-db/R2-02068.html",
+      "title": "別府市竹細工伝統産業会館について（多言語解説文データベース）",
+      "publisher": "観光庁",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s16",
+      "url": "https://kougeihin.jp/craft/0424/",
+      "title": "伊万里・有田焼",
+      "publisher": "一般財団法人 伝統的工芸品産業振興協会",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s17",
+      "url": "https://kougeihin.jp/craft/0513/",
+      "title": "輪島塗",
+      "publisher": "一般財団法人 伝統的工芸品産業振興協会",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s18",
+      "url": "https://nishijin.or.jp/whats-nishijin/",
+      "title": "西陣織とは",
+      "publisher": "西陣織工業組合",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s19",
+      "url": "https://kougeihin.jp/craft/0120/",
+      "title": "西陣織",
+      "publisher": "一般財団法人 伝統的工芸品産業振興協会",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s20",
+      "url": "https://www.aist.go.jp/aist_j/magazine/20220706.html",
+      "title": "セルロースナノファイバー（CNF）とは？",
+      "publisher": "産業技術総合研究所",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s21",
+      "url": "https://newswitch.jp/p/6715",
+      "title": "鍋からロケットの先端まで…「へら絞り」って知ってる?",
+      "publisher": "ニュースイッチ（日刊工業新聞）",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s22",
+      "url": "https://kougeihin.jp/craft/0708/",
+      "title": "高岡銅器",
+      "publisher": "一般財団法人 伝統的工芸品産業振興協会",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s23",
+      "url": "https://kougeihin.jp/craft/0709/",
+      "title": "越前打刃物",
+      "publisher": "一般財団法人 伝統的工芸品産業振興協会",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    }
+  ],
+  "entities": [
+    {
+      "id": "sugi",
+      "type": "material",
+      "name": "杉",
+      "name_en": "Sugi (Japanese cedar)",
+      "aliases": [
+        "杉（吉野杉）"
+      ],
+      "attributes": {
+        "category": "building.wood",
+        "also_in": []
+      }
+    },
+    {
+      "id": "hinoki",
+      "type": "material",
+      "name": "檜",
+      "name_en": "Hinoki (Japanese cypress)",
+      "aliases": [
+        "檜（木曽ひのき）"
+      ],
+      "attributes": {
+        "category": "building.wood",
+        "also_in": []
+      }
+    },
+    {
+      "id": "clt",
+      "type": "material",
+      "name": "CLT（直交集成板）",
+      "name_en": "CLT (Cross Laminated Timber)",
+      "aliases": [],
+      "attributes": {
+        "category": "building.engineered-wood",
+        "also_in": [
+          "new-material.bio-based"
+        ]
+      }
+    },
+    {
+      "id": "japan-clt-association",
+      "type": "maker",
+      "name": "一般社団法人 日本CLT協会",
+      "name_en": "Japan CLT Association",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization",
+        "official_url": "https://clta.jp/"
+      }
+    },
+    {
+      "id": "yakisugi",
+      "type": "material",
+      "name": "焼杉（焼板）",
+      "name_en": "Yakisugi (charred cedar boards)",
+      "aliases": [],
+      "attributes": {
+        "category": "building.wood",
+        "also_in": [
+          "manufacturing.surface-finishing"
+        ]
+      }
+    },
+    {
+      "id": "nakamura-corporation",
+      "type": "maker",
+      "name": "株式会社ナカムラ・コーポレーション",
+      "name_en": "Nakamura Corporation",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization"
+      }
+    },
+    {
+      "id": "shikkui",
+      "type": "material",
+      "name": "漆喰",
+      "name_en": "Shikkui (Japanese lime plaster)",
+      "aliases": [],
+      "attributes": {
+        "category": "building.plaster-earth",
+        "also_in": []
+      }
+    },
+    {
+      "id": "tsuchikabe",
+      "type": "material",
+      "name": "土壁・左官（聚楽土）",
+      "name_en": "Earthen wall plaster (Juraku-tsuchi)",
+      "aliases": [],
+      "attributes": {
+        "category": "building.plaster-earth",
+        "also_in": []
+      }
+    },
+    {
+      "id": "mino-washi",
+      "type": "material",
+      "name": "美濃和紙",
+      "name_en": "Mino Washi",
+      "aliases": [],
+      "attributes": {
+        "category": "building.paper",
+        "also_in": [
+          "craft.paper"
+        ]
+      }
+    },
+    {
+      "id": "mino-tezuki-washi-kyodo-kumiai",
+      "type": "maker",
+      "name": "美濃手すき和紙協同組合",
+      "name_en": "Mino Tezuki Washi Cooperative",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization"
+      }
+    },
+    {
+      "id": "sanshu-kawara",
+      "type": "material",
+      "name": "三州瓦",
+      "name_en": "Sanshu Kawara (Sanshu roof tiles)",
+      "aliases": [],
+      "attributes": {
+        "category": "building.roof-tile",
+        "also_in": [
+          "craft.ceramics"
+        ]
+      }
+    },
+    {
+      "id": "sanshu-kawara-kogyo-kyodo-kumiai",
+      "type": "maker",
+      "name": "三州瓦工業協同組合",
+      "name_en": "Sanshu Kawara Industrial Cooperative",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization"
+      }
+    },
+    {
+      "id": "aichi-togi-kawara-kogyo-kumiai",
+      "type": "maker",
+      "name": "愛知県陶器瓦工業組合",
+      "name_en": "Aichi Prefecture Ceramic Tile Industrial Association",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization"
+      }
+    },
+    {
+      "id": "oya-stone",
+      "type": "material",
+      "name": "大谷石",
+      "name_en": "Oya stone (Oya-ishi)",
+      "aliases": [],
+      "attributes": {
+        "category": "building.stone",
+        "also_in": []
+      }
+    },
+    {
+      "id": "oya-sekizai-kyodo-kumiai",
+      "type": "maker",
+      "name": "大谷石材協同組合",
+      "name_en": "Oya Stone Cooperative",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization"
+      }
+    },
+    {
+      "id": "igusa",
+      "type": "material",
+      "name": "い草・畳表（くまもと県産い草）",
+      "name_en": "Igusa (Kumamoto rush for tatami)",
+      "aliases": [],
+      "attributes": {
+        "category": "building.plant-fiber",
+        "also_in": [
+          "agri-food.industrial-crop"
+        ]
+      }
+    },
+    {
+      "id": "jayatsushiro",
+      "type": "maker",
+      "name": "八代地域農業協同組合",
+      "name_en": "JA Yatsushiro",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization"
+      }
+    },
+    {
+      "id": "ja-kumamoto-uki",
+      "type": "maker",
+      "name": "熊本宇城農業協同組合",
+      "name_en": "JA Kumamoto Uki",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization"
+      }
+    },
+    {
+      "id": "bamboo",
+      "type": "material",
+      "name": "竹",
+      "name_en": "Bamboo",
+      "aliases": [
+        "竹（マダケ・モウソウチク）"
+      ],
+      "attributes": {
+        "category": "building.plant-fiber",
+        "also_in": [
+          "craft.bamboo"
+        ]
+      }
+    },
+    {
+      "id": "arita-ware",
+      "type": "material",
+      "name": "伊万里・有田焼",
+      "name_en": "Imari-Arita ware",
+      "aliases": [],
+      "attributes": {
+        "category": "craft.ceramics",
+        "also_in": [
+          "product.tableware"
+        ]
+      }
+    },
+    {
+      "id": "saga-togiki-kogyo-kumiai",
+      "type": "maker",
+      "name": "佐賀県陶磁器工業協同組合",
+      "name_en": "Saga Prefecture Ceramics Industrial Cooperative",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization"
+      }
+    },
+    {
+      "id": "wajima-lacquer",
+      "type": "material",
+      "name": "輪島塗",
+      "name_en": "Wajima-nuri (Wajima lacquerware)",
+      "aliases": [],
+      "attributes": {
+        "category": "craft.lacquer",
+        "also_in": [
+          "product.tableware"
+        ]
+      }
+    },
+    {
+      "id": "wajima-shikki-shokogyo-kyodo-kumiai",
+      "type": "maker",
+      "name": "輪島漆器商工業協同組合",
+      "name_en": "Wajima Lacquerware Commerce and Industry Cooperative",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization"
+      }
+    },
+    {
+      "id": "nishijin-textile",
+      "type": "material",
+      "name": "西陣織",
+      "name_en": "Nishijin-ori (Nishijin textile)",
+      "aliases": [],
+      "attributes": {
+        "category": "craft.textile",
+        "also_in": []
+      }
+    },
+    {
+      "id": "nishijin-orimono-kogyo-kumiai",
+      "type": "maker",
+      "name": "西陣織工業組合",
+      "name_en": "Nishijin Textile Industrial Association",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization"
+      }
+    },
+    {
+      "id": "cellulose-nanofiber",
+      "type": "material",
+      "name": "セルロースナノファイバー（CNF）",
+      "name_en": "Cellulose nanofiber (CNF)",
+      "aliases": [],
+      "attributes": {
+        "category": "new-material.bio-based",
+        "also_in": []
+      }
+    },
+    {
+      "id": "metal-spinning",
+      "type": "material",
+      "name": "へら絞り",
+      "name_en": "Hera-shibori (metal spinning)",
+      "aliases": [],
+      "attributes": {
+        "category": "manufacturing.forming",
+        "also_in": []
+      }
+    },
+    {
+      "id": "kitajima-shibori-seisakusho",
+      "type": "maker",
+      "name": "北嶋絞製作所",
+      "name_en": "Kitajima Shibori Seisakusho",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization"
+      }
+    },
+    {
+      "id": "takaoka-casting",
+      "type": "material",
+      "name": "高岡銅器（鋳造）",
+      "name_en": "Takaoka copperware (casting)",
+      "aliases": [],
+      "attributes": {
+        "category": "manufacturing.casting",
+        "also_in": [
+          "craft.metalwork"
+        ]
+      }
+    },
+    {
+      "id": "takaoka-dougu-shinko-kyodo-kumiai",
+      "type": "maker",
+      "name": "伝統工芸高岡銅器振興協同組合",
+      "name_en": "Takaoka Copperware Promotion Cooperative",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization"
+      }
+    },
+    {
+      "id": "echizen-forging",
+      "type": "material",
+      "name": "越前打刃物（鍛造）",
+      "name_en": "Echizen forged blades",
+      "aliases": [],
+      "attributes": {
+        "category": "manufacturing.forging",
+        "also_in": [
+          "craft.metalwork",
+          "product.tools"
+        ]
+      }
+    },
+    {
+      "id": "echizen-uchihamono-sanchi-kyodo-kumiai-rengokai",
+      "type": "maker",
+      "name": "越前打刃物産地協同組合連合会",
+      "name_en": "Echizen Forged Blade Producers Cooperative Federation",
+      "aliases": [],
+      "attributes": {
+        "kind": "organization"
+      }
+    },
+    {
+      "id": "jp-hokkaido",
+      "type": "region",
+      "name": "北海道",
+      "name_en": "Hokkaido",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-tochigi",
+      "type": "region",
+      "name": "栃木県",
+      "name_en": "Tochigi",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-gunma",
+      "type": "region",
+      "name": "群馬県",
+      "name_en": "Gunma",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-tokyo",
+      "type": "region",
+      "name": "東京都",
+      "name_en": "Tokyo",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-niigata",
+      "type": "region",
+      "name": "新潟県",
+      "name_en": "Niigata",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-toyama",
+      "type": "region",
+      "name": "富山県",
+      "name_en": "Toyama",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-ishikawa",
+      "type": "region",
+      "name": "石川県",
+      "name_en": "Ishikawa",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-fukui",
+      "type": "region",
+      "name": "福井県",
+      "name_en": "Fukui",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-yamanashi",
+      "type": "region",
+      "name": "山梨県",
+      "name_en": "Yamanashi",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-nagano",
+      "type": "region",
+      "name": "長野県",
+      "name_en": "Nagano",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-gifu",
+      "type": "region",
+      "name": "岐阜県",
+      "name_en": "Gifu",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-aichi",
+      "type": "region",
+      "name": "愛知県",
+      "name_en": "Aichi",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-mie",
+      "type": "region",
+      "name": "三重県",
+      "name_en": "Mie",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-kyoto",
+      "type": "region",
+      "name": "京都府",
+      "name_en": "Kyoto",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-hyogo",
+      "type": "region",
+      "name": "兵庫県",
+      "name_en": "Hyogo",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-nara",
+      "type": "region",
+      "name": "奈良県",
+      "name_en": "Nara",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-hiroshima",
+      "type": "region",
+      "name": "広島県",
+      "name_en": "Hiroshima",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-kagawa",
+      "type": "region",
+      "name": "香川県",
+      "name_en": "Kagawa",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-ehime",
+      "type": "region",
+      "name": "愛媛県",
+      "name_en": "Ehime",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-saga",
+      "type": "region",
+      "name": "佐賀県",
+      "name_en": "Saga",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-nagasaki",
+      "type": "region",
+      "name": "長崎県",
+      "name_en": "Nagasaki",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-kumamoto",
+      "type": "region",
+      "name": "熊本県",
+      "name_en": "Kumamoto",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    },
+    {
+      "id": "jp-oita",
+      "type": "region",
+      "name": "大分県",
+      "name_en": "Oita",
+      "aliases": [],
+      "attributes": {
+        "level": "prefecture",
+        "country": "JP"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "ref": "c1",
+      "entity_id": "sugi",
+      "field": "feature",
+      "value": "奈良県の紹介ページは、吉野の杉・桧を、まっすぐで美しく、強さと美しさを併せ持つ材と説明している。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s1",
+      "evidence": "（要旨）「まっすぐで、美しい。」「強さと美しさをあわせもつ」と紹介。吉野は植林500年とされる",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c2",
+      "entity_id": "sugi",
+      "field": "feature",
+      "value": "Yoshino timber is described by Nara Prefecture as straight and beautiful, combining strength and beauty; Yoshino is described as having about 500 years of planting history.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s1",
+      "evidence": "（要旨）Nara Prefecture 'Nara no Ki' page: straight, beautiful; ~500 years of planting in Yoshino. English wording is our translation.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c3",
+      "entity_id": "sugi",
+      "field": "uses",
+      "value": "柱などの建築材、家具・インテリア、箸などの木製品、建築（奈良ホテルのチャペル等）に使われている。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s1",
+      "evidence": "（要旨）ページの記事見出しに、家具・建築・箸・奈良ホテルのチャペルなどの例が並ぶ",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c4",
+      "entity_id": "sugi",
+      "field": "national_planted_forest_share",
+      "value": "人工林の主要樹種の面積構成比でスギは44%（ヒノキ25%）。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s2",
+      "evidence": "原文:「人工林の主要樹種の面積構成比は、スギが44％、ヒノキが25％、カラマツが10％」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c5",
+      "entity_id": "sugi",
+      "field": "perf_planted_forest_area_share",
+      "value": "44",
+      "unit": "%",
+      "lang": "und",
+      "source_ref": "s2",
+      "evidence": "原文:「スギが44％」（林野庁 令和元年度 森林・林業白書）",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c6",
+      "entity_id": "sugi",
+      "field": "origin_region",
+      "value": "奈良県（吉野地域）",
+      "lang": "ja",
+      "source_ref": "s1",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c7",
+      "entity_id": "sugi",
+      "field": "origin_region",
+      "value": "Nara (Yoshino)",
+      "lang": "en",
+      "source_ref": "s1",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c8",
+      "entity_id": "hinoki",
+      "field": "feature",
+      "value": "木曽地域などの天然ヒノキを木曽ヒノキと呼ぶ。まっすぐ伸び、耐久性と抗菌作用に優れ、木目が緻密である。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s3",
+      "evidence": "（要旨）林野庁中部森林管理局:「木目が緻密できれい」。まっすぐ伸び、耐久性・抗菌作用に優れる",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c9",
+      "entity_id": "hinoki",
+      "field": "feature",
+      "value": "Kiso hinoki refers to natural hinoki of the Kiso region; straight growth, durability, antibacterial effect and fine grain.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s3",
+      "evidence": "（要旨）Translation of the Chubu Regional Forest Office description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c10",
+      "entity_id": "hinoki",
+      "field": "uses",
+      "value": "建築用材、家具、建具、彫刻。樹皮は檜皮葺の屋根材になる。法隆寺五重塔などにも用いられた。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s3",
+      "evidence": "（要旨）ページに用途として建築・家具・建具・彫刻、檜皮葺の記述",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c11",
+      "entity_id": "hinoki",
+      "field": "history",
+      "value": "江戸時代、尾張藩が伐採を禁じる停止木制度を設け、ヒノキなど5樹種を保護した。これが木曽五木。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s3",
+      "evidence": "（要旨）尾張藩の「停止木制度」により保護された5樹種を「木曽五木」と呼ぶ",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c12",
+      "entity_id": "hinoki",
+      "field": "origin_region",
+      "value": "長野県木曽地域（飛騨南部・東濃地域を含む）",
+      "lang": "ja",
+      "source_ref": "s3",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c13",
+      "entity_id": "hinoki",
+      "field": "origin_region",
+      "value": "Kiso, Nagano (incl. southern Hida / Tono)",
+      "lang": "en",
+      "source_ref": "s3",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c14",
+      "entity_id": "clt",
+      "field": "feature",
+      "value": "ひき板（ラミナ）を繊維方向が直交するよう積層接着した木質系材料。JASでは直交集成板。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s4",
+      "evidence": "（要旨）日本CLT協会:「繊維方向が直交するように積層接着した木質系材料」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c15",
+      "entity_id": "clt",
+      "field": "feature",
+      "value": "CLT is a building material made by laminating thin layers of sawn lumber perpendicular to one another to form large panels.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s5",
+      "evidence": "原文:「laminating thin layers of sawn lumber perpendicular to one another」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c16",
+      "entity_id": "clt",
+      "field": "uses",
+      "value": "建築の構造材のほか、土木用材、家具などにも使われる。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s4",
+      "evidence": "原文:「建築の構造材の他、土木用材、家具などにも使用されています。」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c17",
+      "entity_id": "clt",
+      "field": "perf_density",
+      "value": "0.5",
+      "unit": "t/m3",
+      "lang": "und",
+      "source_ref": "s4",
+      "evidence": "（要旨）重量は鉄筋コンクリートの5分の1以下。CLT 0.5 t/m3、RC 2.4 t/m3",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c18",
+      "entity_id": "clt",
+      "field": "perf_fire_resistance",
+      "value": "厚さ90mmのCLTが1時間燃えても壁が燃え抜けない",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s4",
+      "evidence": "原文:「厚さ90㎜のCLTが1時間燃えても、壁が燃え抜けない。」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c19",
+      "entity_id": "clt",
+      "field": "jas_established",
+      "value": "2013-12",
+      "unit": null,
+      "lang": "und",
+      "source_ref": "s4",
+      "evidence": "（要旨）2013年12月に製造規格となるJASが制定された",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c20",
+      "entity_id": "yakisugi",
+      "field": "feature",
+      "value": "杉板の表面を焼いて炭化させ、難燃性・防腐性を持たせる技法。伝統的な三角焼きは炭化層が厚く耐久性が高いが剥がれやすい。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s6",
+      "evidence": "原文:「杉板を焼いて炭化させることにより、難燃性・防腐性を持たせ」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c21",
+      "entity_id": "yakisugi",
+      "field": "feature",
+      "value": "Yakisugi is cedar board whose surface is charred to give flame retardancy and decay resistance; the traditional triangular-bundle method yields a thick char layer that can flake.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s6",
+      "evidence": "（要旨）English translation of the Japanese press release description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c22",
+      "entity_id": "yakisugi",
+      "field": "uses",
+      "value": "主に外壁用。近年は意匠性から内壁・外壁に使われる。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s6",
+      "evidence": "（要旨）主に外壁用として使われてきたが、近年は意匠性から再び注目",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c23",
+      "entity_id": "yakisugi",
+      "field": "perf_dimensions",
+      "value": "11×150×2970",
+      "unit": "mm",
+      "lang": "und",
+      "source_ref": "s6",
+      "evidence": "（要旨）ナカムラ・コーポレーション取扱の焼杉ウォールパネル（国産杉）のサイズ。製品1例",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c24",
+      "entity_id": "yakisugi",
+      "field": "origin_region",
+      "value": "西日本を中心に広く使われてきた",
+      "lang": "ja",
+      "source_ref": "s6",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c25",
+      "entity_id": "yakisugi",
+      "field": "origin_region",
+      "value": "Traditionally used widely in western Japan",
+      "lang": "en",
+      "source_ref": "s6",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c26",
+      "entity_id": "shikkui",
+      "field": "feature",
+      "value": "仕上げ材であるとともに、木造建築を火災と湿気による腐朽から守る。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s7",
+      "evidence": "原文(英):「helps protect wooden structures against fire and seals them against wet rot」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c27",
+      "entity_id": "shikkui",
+      "field": "feature",
+      "value": "Shikkui plaster helps protect wooden structures against fire and seals them against wet rot.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s7",
+      "evidence": "原文:「it helps protect wooden structures against fire and seals them against wet rot」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c28",
+      "entity_id": "shikkui",
+      "field": "material_composition",
+      "value": "基本配合は石灰岩由来と貝殻由来の2種の石灰、麻を砕いた繊維、海藻を煮た糊。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s7",
+      "evidence": "（要旨）姫路城の解説。典型的な配合として2種の石灰・麻繊維・海藻糊を挙げる",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c29",
+      "entity_id": "shikkui",
+      "field": "uses",
+      "value": "姫路城では壁の内外面、土の周壁や屋根瓦の接合部に塗られている。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s7",
+      "evidence": "（要旨）姫路城は他の城より漆喰の使用範囲が広い",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c30",
+      "entity_id": "shikkui",
+      "field": "perf_layer_thickness_outer",
+      "value": "約30",
+      "unit": "mm",
+      "lang": "und",
+      "source_ref": "s7",
+      "evidence": "（要旨）姫路城の漆喰の厚さは外側で約30ミリメートル",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c31",
+      "entity_id": "shikkui",
+      "field": "perf_layer_thickness_inner",
+      "value": "2〜3",
+      "unit": "mm",
+      "lang": "und",
+      "source_ref": "s7",
+      "evidence": "（要旨）姫路城の漆喰の厚さは内側で2～3ミリメートルほど",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c32",
+      "entity_id": "shikkui",
+      "field": "origin_region",
+      "value": "兵庫県（姫路城の例）",
+      "lang": "ja",
+      "source_ref": "s7",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c33",
+      "entity_id": "shikkui",
+      "field": "origin_region",
+      "value": "Hyogo (Himeji Castle example)",
+      "lang": "en",
+      "source_ref": "s7",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c34",
+      "entity_id": "tsuchikabe",
+      "field": "feature",
+      "value": "聚楽第跡の地中から得られる土が聚楽土と呼ばれ、壁の塗り土として使われた。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s8",
+      "evidence": "（要旨）京都市の年表解説。聚楽土を壁の塗り土に利用（ページ本文は一部文字化けのため要確認）",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c35",
+      "entity_id": "tsuchikabe",
+      "field": "uses",
+      "value": "現在も京都などで高級な壁材として使われている。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s8",
+      "evidence": "（要旨）今日でも高級な壁材として使われる旨の記述（文字化けあり、要確認）",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c36",
+      "entity_id": "tsuchikabe",
+      "field": "feature",
+      "value": "Juraku soil, taken from the ground of the former Jurakudai site in Kyoto, has been used as wall plaster.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s8",
+      "evidence": "（要旨）English translation of the Kyoto City description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c37",
+      "entity_id": "tsuchikabe",
+      "field": "origin_region",
+      "value": "京都府（聚楽第跡）",
+      "lang": "ja",
+      "source_ref": "s8",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c38",
+      "entity_id": "tsuchikabe",
+      "field": "origin_region",
+      "value": "Kyoto (Jurakudai site)",
+      "lang": "en",
+      "source_ref": "s8",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c39",
+      "entity_id": "mino-washi",
+      "field": "feature",
+      "value": "「流し漉き」で漉くため漉きムラがなく、繊維が絡み、薄い紙でも布のように丈夫で美しい。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s9",
+      "evidence": "（要旨）伝統工芸 青山スクエア:流し漉きで漉きムラがなく、薄くても布のように丈夫",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c40",
+      "entity_id": "mino-washi",
+      "field": "feature",
+      "value": "Mino washi is made by the nagashi-zuki method; even thin sheets are strong like cloth and uniform.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s9",
+      "evidence": "（要旨）English translation of the Japanese craft description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c41",
+      "entity_id": "mino-washi",
+      "field": "uses",
+      "value": "本美濃紙、美術工芸紙、箔合紙。江戸時代には高級障子紙として評価され、現在はアート・文具・アクセサリーにも使われる。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s10",
+      "evidence": "（要旨）美濃市観光資料:江戸時代に障子の規格「美濃判」、現在はアート・文具・アクセサリー等",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c42",
+      "entity_id": "mino-washi",
+      "field": "traditional_craft_designation",
+      "value": "1985",
+      "unit": null,
+      "lang": "und",
+      "source_ref": "s9",
+      "evidence": "原文:「昭和60年（1985年）5月22日」指定（経済産業大臣指定の伝統的工芸品）",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c43",
+      "entity_id": "mino-washi",
+      "field": "unesco",
+      "value": "2014",
+      "unit": null,
+      "lang": "und",
+      "source_ref": "s10",
+      "evidence": "（要旨）本美濃紙は2014年に「和紙：日本の手漉和紙技術」としてユネスコ無形文化遺産に登録",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c44",
+      "entity_id": "mino-washi",
+      "field": "origin_region",
+      "value": "岐阜県美濃市",
+      "lang": "ja",
+      "source_ref": "s9",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c45",
+      "entity_id": "mino-washi",
+      "field": "origin_region",
+      "value": "Mino City, Gifu",
+      "lang": "en",
+      "source_ref": "s9",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c46",
+      "entity_id": "sanshu-kawara",
+      "field": "feature",
+      "value": "良質な粘土が大量に採れ、関連産業が集積。約1,150度で焼き締めるため耐久性に優れる。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s11",
+      "evidence": "（要旨）愛知県:約1,150度で焼き締めるため耐久性に優れ、焼き物の質感も評価",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c47",
+      "entity_id": "sanshu-kawara",
+      "field": "feature",
+      "value": "Sanshu tiles are fired at about 1,150 degrees C, giving high durability; clay is abundant locally.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s11",
+      "evidence": "（要旨）English translation of the Aichi Prefecture description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c48",
+      "entity_id": "sanshu-kawara",
+      "field": "uses",
+      "value": "屋根瓦（いぶし瓦・陶器瓦）。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s11",
+      "evidence": "（要旨）種類としていぶし瓦・陶器瓦を挙げる",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c49",
+      "entity_id": "sanshu-kawara",
+      "field": "market_share",
+      "value": "全国の粘土瓦生産量の約70%",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s11",
+      "evidence": "原文:「全国の粘土瓦生産量の約70％を占める最大産地です」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c50",
+      "entity_id": "sanshu-kawara",
+      "field": "perf_firing_temperature",
+      "value": "約1150",
+      "unit": "℃",
+      "lang": "und",
+      "source_ref": "s11",
+      "evidence": "（要旨）約1,150度で焼き締める",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c51",
+      "entity_id": "sanshu-kawara",
+      "field": "origin_region",
+      "value": "愛知県西三河地方",
+      "lang": "ja",
+      "source_ref": "s11",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c52",
+      "entity_id": "sanshu-kawara",
+      "field": "origin_region",
+      "value": "Nishi-Mikawa, Aichi",
+      "lang": "en",
+      "source_ref": "s11",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c53",
+      "entity_id": "oya-stone",
+      "field": "feature",
+      "value": "宇都宮市大谷町を中心に産出する凝灰岩。耐火・耐震・防湿に富み、軽量で加工が容易。天然ゼオライトを含む。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s12",
+      "evidence": "原文:「耐火耐震防湿に富み、軽量（比重1.65）で加工が容易」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c54",
+      "entity_id": "oya-stone",
+      "field": "feature",
+      "value": "Oya stone is a tuff quarried around Oya, Utsunomiya; fire-resistant, light and easy to work.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s12",
+      "evidence": "（要旨）English translation of the Utsunomiya City description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c55",
+      "entity_id": "oya-stone",
+      "field": "uses",
+      "value": "倉庫・工場・防火壁・住宅・店舗などの建材、塀・門柱・外壁などの外構、土木用の擁壁・護岸、焼成した装飾品。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s12",
+      "evidence": "（要旨）宇都宮市:建築・外構・土木・装飾の用途を列挙",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c56",
+      "entity_id": "oya-stone",
+      "field": "perf_specific_gravity",
+      "value": "1.65",
+      "unit": null,
+      "lang": "und",
+      "source_ref": "s12",
+      "evidence": "原文:「軽量（比重1.65）」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c57",
+      "entity_id": "oya-stone",
+      "field": "history",
+      "value": "旧帝国ホテル（設計 F.L.ライト）に使われ、1923年の関東大震災後に評価が高まった。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s12",
+      "evidence": "（要旨）旧帝国ホテルでの使用と関東大震災後の評価",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c58",
+      "entity_id": "oya-stone",
+      "field": "origin_region",
+      "value": "栃木県宇都宮市大谷町周辺",
+      "lang": "ja",
+      "source_ref": "s12",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c59",
+      "entity_id": "oya-stone",
+      "field": "origin_region",
+      "value": "Oya, Utsunomiya, Tochigi",
+      "lang": "en",
+      "source_ref": "s12",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c60",
+      "entity_id": "igusa",
+      "field": "feature",
+      "value": "茎長が長く畳表の織りに向く県優良品種を使用し、伝統的な泥染めで艶と色調を整えたい草。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s13",
+      "evidence": "原文:「茎長が長く畳表の製織に適した熊本県優良指定品種」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c61",
+      "entity_id": "igusa",
+      "field": "feature",
+      "value": "Kumamoto igusa uses prefecture-designated cultivars with long stems suited to weaving tatami covers, finished by traditional mud dyeing.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s13",
+      "evidence": "（要旨）English translation of the MAFF GI register description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c62",
+      "entity_id": "igusa",
+      "field": "uses",
+      "value": "畳表の製織。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s13",
+      "evidence": "（要旨）品質特性に畳表の製織に適するとある",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c63",
+      "entity_id": "igusa",
+      "field": "gi_registration",
+      "value": "2016-02-02",
+      "unit": null,
+      "lang": "und",
+      "source_ref": "s13",
+      "evidence": "（要旨）地理的表示（GI）第8号、平成28年2月2日登録",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c64",
+      "entity_id": "igusa",
+      "field": "origin_region",
+      "value": "熊本県八代市、八代郡氷川町、宇城市",
+      "lang": "ja",
+      "source_ref": "s13",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c65",
+      "entity_id": "igusa",
+      "field": "origin_region",
+      "value": "Yatsushiro, Hikawa, Uki, Kumamoto",
+      "lang": "en",
+      "source_ref": "s13",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c66",
+      "entity_id": "bamboo",
+      "field": "feature",
+      "value": "マダケは直径15cm・高さ20mになる大型種で、弾力性に優れ、建築や竹細工に使われる。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s14",
+      "evidence": "原文:「直径15cm、高さ20mになる大型種です。」（マダケ）",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c67",
+      "entity_id": "bamboo",
+      "field": "feature_2",
+      "value": "モウソウチクは直径18cm・高さ22mになる大型種で、弾力性に欠けるため編み組みに向かず、建築・農林漁業用資材に使う。江戸時代に中国から導入。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s14",
+      "evidence": "原文:「直径18cm、高さ22mになる大型種です。」（モウソウチク）",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c68",
+      "entity_id": "bamboo",
+      "field": "feature",
+      "value": "Madake and moso are large bamboo species (about 20 m and 22 m tall); madake suits architecture and craft, moso suits construction and agricultural materials.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s14",
+      "evidence": "（要旨）English translation of the Forestry Agency description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c69",
+      "entity_id": "bamboo",
+      "field": "traditional_craft_designation",
+      "value": "1979",
+      "unit": null,
+      "lang": "und",
+      "source_ref": "s15",
+      "evidence": "原文(英):「designated a Traditional Craft Product by the Ministry of International Trade and Industry in 1979」（別府竹細工）",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c70",
+      "entity_id": "bamboo",
+      "field": "perf_culm_diameter_madake",
+      "value": "15",
+      "unit": "cm",
+      "lang": "und",
+      "source_ref": "s14",
+      "evidence": "原文:「直径15cm」（マダケ・大きさの目安）",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c71",
+      "entity_id": "bamboo",
+      "field": "perf_culm_height_madake",
+      "value": "20",
+      "unit": "m",
+      "lang": "und",
+      "source_ref": "s14",
+      "evidence": "原文:「高さ20m」（マダケ）",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c72",
+      "entity_id": "bamboo",
+      "field": "origin_region",
+      "value": "大分県別府市（竹細工の産地の例）",
+      "lang": "ja",
+      "source_ref": "s14",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c73",
+      "entity_id": "bamboo",
+      "field": "origin_region",
+      "value": "Beppu, Oita (bamboo craft example)",
+      "lang": "en",
+      "source_ref": "s14",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c74",
+      "entity_id": "arita-ware",
+      "field": "feature",
+      "value": "白く美しい磁肌と華やかな絵付け、使いやすさと丈夫さが特色。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s16",
+      "evidence": "原文:「白く美しい磁肌や華やかな絵付け」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c75",
+      "entity_id": "arita-ware",
+      "field": "feature",
+      "value": "Imari-Arita ware is known for its white porcelain surface and colorful decoration, and for usability and sturdiness.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s16",
+      "evidence": "（要旨）English translation of the craft description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c76",
+      "entity_id": "arita-ware",
+      "field": "uses",
+      "value": "和洋食器、装飾品。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s16",
+      "evidence": "（要旨）主な製品:和洋食器、装飾品",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c77",
+      "entity_id": "arita-ware",
+      "field": "traditional_craft_designation",
+      "value": "1977",
+      "unit": null,
+      "lang": "und",
+      "source_ref": "s16",
+      "evidence": "原文:「昭和52年10月14日」指定",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c78",
+      "entity_id": "arita-ware",
+      "field": "history",
+      "value": "16世紀末、李参平が有田泉山で陶石を発見したことに始まり、日本で最初の磁器とされる。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s16",
+      "evidence": "（要旨）李参平が有田泉山で磁器の原料の陶石を発見",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c79",
+      "entity_id": "arita-ware",
+      "field": "origin_region",
+      "value": "佐賀県伊万里市・武雄市・嬉野市・有田町",
+      "lang": "ja",
+      "source_ref": "s16",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c80",
+      "entity_id": "arita-ware",
+      "field": "origin_region",
+      "value": "Imari, Takeo, Ureshino, Arita, Saga",
+      "lang": "en",
+      "source_ref": "s16",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c81",
+      "entity_id": "wajima-lacquer",
+      "field": "feature",
+      "value": "壊れやすい所に布を貼り、漆を何度も塗り重ね、沈金や蒔絵で加飾する。傷んだ漆器は修理して再び使える。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s17",
+      "evidence": "原文:「壊れやすいところに布を貼り、何回も漆を塗り重ねてあります。」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c82",
+      "entity_id": "wajima-lacquer",
+      "field": "feature",
+      "value": "Wajima-nuri reinforces fragile areas with cloth, builds up many lacquer layers, and is decorated with chinkin or makie; damaged pieces can be repaired.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s17",
+      "evidence": "原文(英):「damaged lacquerware can be repaired and used again as if it were new」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c83",
+      "entity_id": "wajima-lacquer",
+      "field": "uses",
+      "value": "什器、装飾品、家具。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s17",
+      "evidence": "（要旨）主な製品:什器、装飾品、家具",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c84",
+      "entity_id": "wajima-lacquer",
+      "field": "traditional_craft_designation",
+      "value": "1975",
+      "unit": null,
+      "lang": "und",
+      "source_ref": "s17",
+      "evidence": "原文:「昭和50年5月10日」指定",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c85",
+      "entity_id": "wajima-lacquer",
+      "field": "origin_region",
+      "value": "石川県輪島市",
+      "lang": "ja",
+      "source_ref": "s17",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c86",
+      "entity_id": "wajima-lacquer",
+      "field": "origin_region",
+      "value": "Wajima, Ishikawa",
+      "lang": "en",
+      "source_ref": "s17",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c87",
+      "entity_id": "nishijin-textile",
+      "field": "feature",
+      "value": "多品種少量生産を基盤とする、先染めの紋織物の総称。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s18",
+      "evidence": "原文:「多品種少量生産が特徴の京都（西陣）で生産される先染（さきぞめ）の紋織物」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c88",
+      "entity_id": "nishijin-textile",
+      "field": "feature",
+      "value": "Nishijin-ori is a general name for yarn-dyed patterned fabrics produced in small lots of many types in Kyoto's Nishijin district.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s18",
+      "evidence": "（要旨）English translation of the union description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c89",
+      "entity_id": "nishijin-textile",
+      "field": "uses",
+      "value": "着物地、金襴、裂地、緞帳。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s19",
+      "evidence": "（要旨）主な製品:着物地、金襴、裂地、緞帳",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c90",
+      "entity_id": "nishijin-textile",
+      "field": "traditional_craft_designation",
+      "value": "1976",
+      "unit": null,
+      "lang": "und",
+      "source_ref": "s18",
+      "evidence": "（要旨）1976年（昭和51年）2月26日に国の伝統的工芸品に指定",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c91",
+      "entity_id": "nishijin-textile",
+      "field": "origin_region",
+      "value": "京都府（京都市西陣地区ほか）",
+      "lang": "ja",
+      "source_ref": "s18",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c92",
+      "entity_id": "nishijin-textile",
+      "field": "origin_region",
+      "value": "Kyoto (Nishijin district)",
+      "lang": "en",
+      "source_ref": "s18",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c93",
+      "entity_id": "cellulose-nanofiber",
+      "field": "feature",
+      "value": "植物のセルロースをナノサイズまで微細化した素材。鋼鉄の5分の1の軽さで5倍の強度があり、熱で膨張しにくい。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s20",
+      "evidence": "原文:「鋼鉄の5分の1の軽さで5倍の強度を持つ」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c94",
+      "entity_id": "cellulose-nanofiber",
+      "field": "feature",
+      "value": "CNF is plant cellulose broken down to nanometer size; reported as about one fifth the weight of steel with five times the strength, with low thermal expansion.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s20",
+      "evidence": "（要旨）English translation of the AIST description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c95",
+      "entity_id": "cellulose-nanofiber",
+      "field": "uses",
+      "value": "樹脂の補強材、自動車部品、タイヤ、透明性を生かした光学・電子材料、化粧品・日用品の増粘剤など。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s20",
+      "evidence": "（要旨）産総研の解説に列挙された用途",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c96",
+      "entity_id": "cellulose-nanofiber",
+      "field": "perf_strength_vs_steel",
+      "value": "約5倍（鋼鉄比）",
+      "unit": "ratio",
+      "lang": "ja",
+      "source_ref": "s20",
+      "evidence": "原文:「5倍の強度」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c97",
+      "entity_id": "cellulose-nanofiber",
+      "field": "perf_weight_vs_steel",
+      "value": "約1/5（鋼鉄比）",
+      "unit": "ratio",
+      "lang": "ja",
+      "source_ref": "s20",
+      "evidence": "原文:「鋼鉄の5分の1の軽さ」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c98",
+      "entity_id": "metal-spinning",
+      "field": "feature",
+      "value": "旋盤に取り付けた金属板に「へら」を押し当て、少しずつ変形させて成形する加工法。てこの原理で強い力を要しない。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s21",
+      "evidence": "（要旨）ニュースイッチ記事:金属板を回転させへらで少しずつ延ばして立体形状に成形",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c99",
+      "entity_id": "metal-spinning",
+      "field": "feature",
+      "value": "Metal spinning presses a rod-shaped tool (hera) against a metal sheet rotating on a lathe, shaping it gradually into a three-dimensional form.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s21",
+      "evidence": "（要旨）English translation of the article description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c100",
+      "entity_id": "metal-spinning",
+      "field": "uses",
+      "value": "古くは鍋・やかん。現在はロケットの先端部（フェアリング）やパラボラアンテナの製造にも用いられる。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s21",
+      "evidence": "（要旨）記事:ロケットのフェアリングやパラボラアンテナにも使われる",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c101",
+      "entity_id": "metal-spinning",
+      "field": "origin_region",
+      "value": "東京都大田区（事業者所在地の例）",
+      "lang": "ja",
+      "source_ref": "s21",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c102",
+      "entity_id": "metal-spinning",
+      "field": "origin_region",
+      "value": "Ota, Tokyo (example maker location)",
+      "lang": "en",
+      "source_ref": "s21",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c103",
+      "entity_id": "takaoka-casting",
+      "field": "feature",
+      "value": "製品の種類や表現意図により13種類の工法があり、卓上置物から大仏まで幅広く作られる。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s22",
+      "evidence": "原文:「商品の種類や表現意図により13種類の工法があります。」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c104",
+      "entity_id": "takaoka-casting",
+      "field": "feature",
+      "value": "Takaoka copperware has 13 production methods depending on the product and intent, from tabletop pieces to large Buddha statues.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s22",
+      "evidence": "（要旨）English translation of the craft description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c105",
+      "entity_id": "takaoka-casting",
+      "field": "uses",
+      "value": "花器、香炉、ブックエンド、文鎮、パネル、置時計、壁面レリーフ、照明器具。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s22",
+      "evidence": "（要旨）主な製品として列挙",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c106",
+      "entity_id": "takaoka-casting",
+      "field": "traditional_craft_designation",
+      "value": "1975",
+      "unit": null,
+      "lang": "und",
+      "source_ref": "s22",
+      "evidence": "原文:「昭和50年2月17日」指定",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c107",
+      "entity_id": "takaoka-casting",
+      "field": "history",
+      "value": "江戸時代初め、加賀前田藩が河内丹南の鋳物職人7人を招いて鋳物工場を開設したのが始まり。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s22",
+      "evidence": "（要旨）加賀前田藩が鋳物職人7人を招いて開設",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c108",
+      "entity_id": "takaoka-casting",
+      "field": "origin_region",
+      "value": "富山県高岡市",
+      "lang": "ja",
+      "source_ref": "s22",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c109",
+      "entity_id": "takaoka-casting",
+      "field": "origin_region",
+      "value": "Takaoka, Toyama",
+      "lang": "en",
+      "source_ref": "s22",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c110",
+      "entity_id": "echizen-forging",
+      "field": "feature",
+      "value": "日本古来の火作り鍛造技術と手仕上げを主とし、鎌・包丁などを作る。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s23",
+      "evidence": "原文:「日本古来の火作り鍛造技術と手仕上げを主として」",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c111",
+      "entity_id": "echizen-forging",
+      "field": "feature",
+      "value": "Echizen blades rely on traditional Japanese fire forging and hand finishing to make sickles, kitchen knives and similar tools.",
+      "unit": null,
+      "lang": "en",
+      "source_ref": "s23",
+      "evidence": "（要旨）English translation of the craft description.",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c112",
+      "entity_id": "echizen-forging",
+      "field": "uses",
+      "value": "鎌、なた、はさみ、包丁。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s23",
+      "evidence": "（要旨）主な製品として記載",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c113",
+      "entity_id": "echizen-forging",
+      "field": "traditional_craft_designation",
+      "value": "1979",
+      "unit": null,
+      "lang": "und",
+      "source_ref": "s23",
+      "evidence": "原文:「昭和54年1月12日」指定",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c114",
+      "entity_id": "echizen-forging",
+      "field": "history",
+      "value": "室町時代初め頃、京都の刀匠が来て農民のために鎌を作ったのが始まりとされる。",
+      "unit": null,
+      "lang": "ja",
+      "source_ref": "s23",
+      "evidence": "（要旨）千代鶴国安が鎌を作ったことが始まりとされる",
+      "confidence": "fact"
+    },
+    {
+      "ref": "c115",
+      "entity_id": "echizen-forging",
+      "field": "origin_region",
+      "value": "福井県越前市",
+      "lang": "ja",
+      "source_ref": "s23",
+      "evidence": "（AIのメモ）調査役が産地として記録。出典の該当箇所は人の確認で確かめる",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "c116",
+      "entity_id": "echizen-forging",
+      "field": "origin_region",
+      "value": "Echizen, Fukui",
+      "lang": "en",
+      "source_ref": "s23",
+      "evidence": "（AIのメモ）同上",
+      "confidence": "estimate"
+    }
+  ],
+  "relations": [
+    {
+      "ref": "r1",
+      "from_id": "sugi",
+      "to_id": "jp-nara",
+      "type": "produced_in",
+      "source_ref": "s1",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r2",
+      "from_id": "hinoki",
+      "to_id": "jp-nagano",
+      "type": "produced_in",
+      "source_ref": "s3",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r3",
+      "from_id": "clt",
+      "to_id": "japan-clt-association",
+      "type": "made_by",
+      "source_ref": "s4",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r4",
+      "from_id": "yakisugi",
+      "to_id": "nakamura-corporation",
+      "type": "made_by",
+      "source_ref": "s6",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r5",
+      "from_id": "shikkui",
+      "to_id": "jp-hyogo",
+      "type": "produced_in",
+      "source_ref": "s7",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r6",
+      "from_id": "tsuchikabe",
+      "to_id": "jp-kyoto",
+      "type": "produced_in",
+      "source_ref": "s8",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r7",
+      "from_id": "mino-washi",
+      "to_id": "jp-gifu",
+      "type": "produced_in",
+      "source_ref": "s9",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r8",
+      "from_id": "mino-washi",
+      "to_id": "mino-tezuki-washi-kyodo-kumiai",
+      "type": "made_by",
+      "source_ref": "s9",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r9",
+      "from_id": "sanshu-kawara",
+      "to_id": "jp-aichi",
+      "type": "produced_in",
+      "source_ref": "s11",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r10",
+      "from_id": "sanshu-kawara",
+      "to_id": "sanshu-kawara-kogyo-kyodo-kumiai",
+      "type": "made_by",
+      "source_ref": "s11",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r11",
+      "from_id": "sanshu-kawara",
+      "to_id": "aichi-togi-kawara-kogyo-kumiai",
+      "type": "made_by",
+      "source_ref": "s11",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r12",
+      "from_id": "oya-stone",
+      "to_id": "jp-tochigi",
+      "type": "produced_in",
+      "source_ref": "s12",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r13",
+      "from_id": "oya-stone",
+      "to_id": "oya-sekizai-kyodo-kumiai",
+      "type": "made_by",
+      "source_ref": "s12",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r14",
+      "from_id": "igusa",
+      "to_id": "jp-kumamoto",
+      "type": "produced_in",
+      "source_ref": "s13",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r15",
+      "from_id": "igusa",
+      "to_id": "jayatsushiro",
+      "type": "made_by",
+      "source_ref": "s13",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r16",
+      "from_id": "igusa",
+      "to_id": "ja-kumamoto-uki",
+      "type": "made_by",
+      "source_ref": "s13",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r17",
+      "from_id": "bamboo",
+      "to_id": "jp-oita",
+      "type": "produced_in",
+      "source_ref": "s14",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r18",
+      "from_id": "arita-ware",
+      "to_id": "jp-saga",
+      "type": "produced_in",
+      "source_ref": "s16",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r19",
+      "from_id": "arita-ware",
+      "to_id": "saga-togiki-kogyo-kumiai",
+      "type": "made_by",
+      "source_ref": "s16",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r20",
+      "from_id": "wajima-lacquer",
+      "to_id": "jp-ishikawa",
+      "type": "produced_in",
+      "source_ref": "s17",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r21",
+      "from_id": "wajima-lacquer",
+      "to_id": "wajima-shikki-shokogyo-kyodo-kumiai",
+      "type": "made_by",
+      "source_ref": "s17",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r22",
+      "from_id": "nishijin-textile",
+      "to_id": "jp-kyoto",
+      "type": "produced_in",
+      "source_ref": "s18",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r23",
+      "from_id": "nishijin-textile",
+      "to_id": "nishijin-orimono-kogyo-kumiai",
+      "type": "made_by",
+      "source_ref": "s18",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r24",
+      "from_id": "metal-spinning",
+      "to_id": "jp-tokyo",
+      "type": "produced_in",
+      "source_ref": "s21",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r25",
+      "from_id": "metal-spinning",
+      "to_id": "kitajima-shibori-seisakusho",
+      "type": "made_by",
+      "source_ref": "s21",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r26",
+      "from_id": "takaoka-casting",
+      "to_id": "jp-toyama",
+      "type": "produced_in",
+      "source_ref": "s22",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r27",
+      "from_id": "takaoka-casting",
+      "to_id": "takaoka-dougu-shinko-kyodo-kumiai",
+      "type": "made_by",
+      "source_ref": "s22",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r28",
+      "from_id": "echizen-forging",
+      "to_id": "jp-fukui",
+      "type": "produced_in",
+      "source_ref": "s23",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r29",
+      "from_id": "echizen-forging",
+      "to_id": "echizen-uchihamono-sanchi-kyodo-kumiai-rengokai",
+      "type": "made_by",
+      "source_ref": "s23",
+      "confidence": "fact"
+    }
+  ],
+  "events": []
+}

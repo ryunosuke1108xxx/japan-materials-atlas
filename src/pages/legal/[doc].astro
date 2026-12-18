@@ -1,0 +1,11 @@
+---
+import Legal, { type Doc } from '../../views/Legal.astro';
+import { site } from '../../site.config.mjs';
+export function getStaticPaths() {
+  const docs: Doc[] = ['about', 'privacy', 'external-transmission', 'disclaimer'];
+  if (site.sellsDirectly) docs.push('tokushoho');
+  return docs.map((doc) => ({ params: { doc } }));
+}
+const { doc } = Astro.params as { doc: Doc };
+---
+<Legal lang="en" doc={doc} />

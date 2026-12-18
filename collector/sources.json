@@ -1,0 +1,53 @@
+{
+  "$comment": "取得元の設定。1取得元1行。terms.checked_at が空の取得元は fetch.mjs が取りに行かない（規約を読んでから有効にする）。robots.txt は毎回 fetch.mjs が確かめる。",
+  "user_agent": "studio-kit-collector/0.1 (+https://example.invalid/legal/about/)",
+  "default_rate_limit_seconds": 5,
+  "sources": [
+    {
+      "id": "arxiv-cs-ro",
+      "enabled": true,
+      "type": "rss",
+      "url": "https://rss.arxiv.org/rss/cs.RO",
+      "title": "arXiv cs.RO（ロボティクス）の新着RSS",
+      "publisher": "arXiv",
+      "rate_limit_seconds": 15,
+      "license_note": "メタデータ（題名・要旨など）は CC0。論文本文は各論文のライセンスに従う",
+      "terms": {
+        "url": "https://info.arxiv.org/help/rss.html",
+        "checked_at": "2026-12-09",
+        "summary": "新着のRSS/Atomは公開の配信。arxiv.org の robots.txt は Crawl-delay 15。API（export.arxiv.org/api）は規約上は利用可だが、export.arxiv.org の robots.txt が全体を Disallow しているため、このキットは robots.txt を優先して API を使わない（使うかは運営者の判断）。表示に arXiv への謝辞を入れる",
+        "automated_access": "allowed"
+      }
+    },
+    {
+      "id": "example-rss",
+      "enabled": false,
+      "type": "rss",
+      "url": "https://example.com/feed.xml",
+      "title": "（例）業界ニュースのRSS",
+      "publisher": "（発行元）",
+      "license_note": "見出しとリンクのみ利用。本文の転載はしない",
+      "terms": {
+        "url": "",
+        "checked_at": "",
+        "summary": "規約を読んだら要点をここに書き、checked_at を入れて enabled を true にする",
+        "automated_access": "unknown"
+      }
+    },
+    {
+      "id": "example-page",
+      "enabled": false,
+      "type": "page",
+      "url": "https://example.com/license",
+      "title": "（例）規約・ライセンスのページ（変更検知用）",
+      "publisher": "（発行元）",
+      "license_note": "本文は保存して差分を見るだけ。公開ページには出典リンクと要約だけを載せる",
+      "terms": {
+        "url": "",
+        "checked_at": "",
+        "summary": "",
+        "automated_access": "unknown"
+      }
+    }
+  ]
+}

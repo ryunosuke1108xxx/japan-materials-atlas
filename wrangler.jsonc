@@ -1,0 +1,18 @@
+{
+  // サイト（静的配信）と D1 の設定。デプロイ・ログインはこのキットではしない（運営者が手で行う操作）。
+  // database_id は Cloudflare で D1 を作ったときに運営者が書き換える。ローカル（--local）ではこの仮の値のままで動く。
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "japan-materials-atlas-site",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "japan-materials-atlas-db",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}

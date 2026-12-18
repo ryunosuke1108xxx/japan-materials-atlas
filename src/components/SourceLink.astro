@@ -1,0 +1,8 @@
+---
+// 出典リンク。外部リンクには rel="nofollow noopener" を付ける（出典は推薦ではないため）。
+interface Props { url: string; title?: string | null; publisher?: string | null }
+const { url, title, publisher } = Astro.props;
+let host = url;
+try { host = new URL(url).hostname; } catch {}
+---
+<a href={url} rel="nofollow noopener noreferrer" target="_blank">{title || host}</a>{publisher && <span class="muted">（{publisher}）</span>}

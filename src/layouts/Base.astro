@@ -1,0 +1,135 @@
+---
+// 全ページ共通のレイアウト。言語・canonical・hreflang・計測の差し込み口・法務リンクをここで持つ。
+import { site } from '../site.config.mjs';
+import { t, switchPath, localePath, defaultLang, type Lang } from '../i18n/ui';
+import { isPreview } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  hasEnglish?: boolean; // 英語版のページがあるか（無ければ hreflang を出さない）
+}
+const { lang, title, description, noindex = false, hasEnglish = true } = Astro.props;
+const siteName = lang === 'en' ? site.name_en : site.name;
+const desc = description ?? (lang === 'en' ? site.description_en : site.description);
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const alt = (l: Lang) => new URL(switchPath(path, l), Astro.site).href;
+const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+const beacon = site.analytics.cfBeaconToken;
+---
+<!doctype html>
+<html lang={lang} style={`--site-accent:${site.accent};--site-accent-dark:${site.accentDark}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {hasEnglish && <link rel="alternate" hreflang="ja" href={alt('ja')} />}
+    {hasEnglish && <link rel="alternate" hreflang="en" href={alt('en')} />}
+    {hasEnglish && <link rel="alternate" hreflang="x-default" href={alt(defaultLang)} />}
+    {(noindex || isPreview) && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {/* 計測: Cloudflare Web Analytics（クッキーなし）。トークンが空なら何も読み込まない（運営者のメモ） */}
+    {beacon && (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })}></script>
+    )}
+    <style is:global>
+      /* トークン: 色は 墨（文字）・紙（背景）・差し色1つ（site.config の accent）。状態色は確かさのバッジだけ */
+      :root {
+        --fg: #1f1d1a; --muted: #57534c; --bg: #ffffff; --surface: #f4f2ee; --line: #dcd7cf; --line-strong: #1f1d1a;
+        --accent: var(--site-accent, #9a3b26); --accent-ink: #ffffff;
+        --warn-bg: #fff1dc; --warn-fg: #7a4300;
+        --ok: #1d6b37; --est: #8a5200; --spec: #9c2a2a;
+        --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Times New Roman", serif;
+        --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
+        --r-s: 3px; --r-m: 6px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { --fg: #f2f0ec; --muted: #c2bdb4; --bg: #1c1b1a; --surface: #262422; --line: #3d3a36; --line-strong: #f2f0ec;
+          --accent: var(--site-accent-dark, #e8957a); --accent-ink: #1c1b1a; --warn-bg: #3a2a12; --warn-fg: #ffd59a;
+          --ok: #7fd49a; --est: #f0b85c; --spec: #f29a9a; }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; font-family: var(--sans); font-size: 16px; color: var(--fg); background: var(--bg); line-height: 1.75; }
+      a { color: var(--accent); text-underline-offset: 3px; }
+      a:hover { text-decoration-thickness: 2px; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      h1, h2, h3 { font-family: var(--serif); line-height: 1.35; font-weight: 600; letter-spacing: 0.01em; }
+      h1 { font-size: clamp(28px, 5vw, 40px); margin: 8px 0 12px; }
+      h2 { font-size: 22px; margin: 40px 0 12px; padding-top: 12px; border-top: 1px solid var(--line-strong); }
+      h3 { font-size: 18px; margin: 24px 0 8px; }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+      header.site { border-bottom: 1px solid var(--line); }
+      header.site .wrap { display: flex; gap: 8px 24px; align-items: center; justify-content: space-between; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+      header.site nav { display: flex; gap: 4px 20px; flex-wrap: wrap; font-size: 15px; }
+      header.site nav a { color: var(--fg); text-decoration: none; padding: 6px 0; }
+      header.site nav a[aria-current="page"] { border-bottom: 2px solid var(--accent); }
+      .brand { font-family: var(--serif); font-weight: 600; font-size: 19px; text-decoration: none; color: var(--fg); }
+      .brand small { display: block; font-family: var(--sans); font-weight: 400; font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+      main { padding: 24px 0 64px; }
+      footer.site { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+      footer.site ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+      footer.site a { color: var(--muted); }
+      .preview { background: var(--warn-bg); color: var(--warn-fg); padding: 10px 16px; font-size: 14px; }
+      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table { border-collapse: collapse; width: 100%; font-size: 15px; }
+      th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; vertical-align: top; }
+      thead th { font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+      tbody th { font-weight: 600; white-space: nowrap; }
+      caption { text-align: left; font-size: 14px; color: var(--muted); padding-bottom: 4px; }
+      .badge { display: inline-block; font-size: 12px; line-height: 1.6; padding: 0 6px; border-radius: var(--r-s); border: 1px solid currentColor; margin: 0 4px 2px 0; white-space: nowrap; }
+      .badge.fact { color: var(--ok); } .badge.estimate { color: var(--est); } .badge.speculation { color: var(--spec); }
+      .badge.ai { color: var(--warn-fg); background: var(--warn-bg); border-color: transparent; }
+      .muted { color: var(--muted); font-size: 14px; }
+      .kicker { font-size: 13px; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
+      .lede { font-size: 17px; max-width: 46em; }
+      .crumbs { font-size: 14px; margin: 0 0 4px; }
+      .crumbs a { color: var(--muted); }
+      .draft { background: var(--warn-bg); color: var(--warn-fg); padding: 8px 12px; border-radius: var(--r-s); font-size: 14px; display: inline-block; margin: 8px 0 0; }
+      .list-plain { list-style: none; padding: 0; margin: 0; }
+      .list-plain > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .list-plain .title { font-family: var(--serif); font-size: 18px; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    {isPreview && <div class="preview">{t(lang, 'preview.banner')}</div>}
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href={localePath(lang, '/')}>{siteName}<small>{lang === 'en' ? site.tagline_en : site.tagline}</small></a>
+        <nav aria-label={lang === 'en' ? 'Main' : 'メイン'}>
+          {site.nav.map((n) => {
+            const href = localePath(lang, n.path);
+            const cur = n.path === '/' ? path === href : path.startsWith(href);
+            return <a href={href} aria-current={cur ? 'page' : undefined}>{lang === 'en' ? n.en : n.ja}</a>;
+          })}
+          {hasEnglish && <a href={switchPath(path, lang === 'ja' ? 'en' : 'ja')} hreflang={lang === 'ja' ? 'en' : 'ja'} lang={lang === 'ja' ? 'en' : 'ja'}>{t(lang, 'lang.switch')}</a>}
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        <div>{t(lang, 'footer.legal')}</div>
+        <ul>
+          <li><a href={localePath(lang, '/legal/about/')}>{t(lang, 'legal.about')}</a></li>
+          <li><a href={localePath(lang, '/legal/privacy/')}>{t(lang, 'legal.privacy')}</a></li>
+          <li><a href={localePath(lang, '/legal/external-transmission/')}>{t(lang, 'legal.external')}</a></li>
+          <li><a href={localePath(lang, '/legal/disclaimer/')}>{t(lang, 'legal.disclaimer')}</a></li>
+          {site.sellsDirectly && <li><a href={localePath(lang, '/legal/tokushoho/')}>{t(lang, 'legal.tokushoho')}</a></li>}
+        </ul>
+        <p>© {siteName}</p>
+      </div>
+    </footer>
+  </body>
+</html>

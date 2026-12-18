@@ -1,0 +1,9 @@
+---
+import CategoryPage from '../../views/CategoryPage.astro';
+import { nodes } from '../../lib/taxonomy';
+export function getStaticPaths() {
+  return nodes.map((n) => ({ params: { node: n.id.replace('.', '/') }, props: { node: n.id } }));
+}
+const { node } = Astro.props as { node: string };
+---
+<CategoryPage lang="en" node={node} />

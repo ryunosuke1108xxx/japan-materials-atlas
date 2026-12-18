@@ -1,0 +1,55 @@
+{
+  "$comment": "分類の木（共有データ。起点は japan-materials-atlas）。id は「上位.下位」で、作ったら変えない。素材は attributes.category に主な分類を1つ、attributes.also_in に他の分類をいくつでも持つ。新しい枝は足すだけで既存の id を変えない。",
+  "version": 1,
+  "updated_at": "2026-12-09",
+  "nodes": [
+    { "id": "building", "label": "建築素材", "label_en": "Building materials", "note": "宿・住まい・店の内外装と構造に使う素材" },
+    { "id": "building.wood", "label": "木材", "label_en": "Timber" },
+    { "id": "building.engineered-wood", "label": "木質材料", "label_en": "Engineered wood" },
+    { "id": "building.plaster-earth", "label": "左官・土", "label_en": "Plaster and earth" },
+    { "id": "building.paper", "label": "和紙・紙", "label_en": "Paper" },
+    { "id": "building.roof-tile", "label": "瓦", "label_en": "Roof tiles" },
+    { "id": "building.stone", "label": "石", "label_en": "Stone" },
+    { "id": "building.plant-fiber", "label": "草・竹・繊維", "label_en": "Plant fibre" },
+    { "id": "building.metal", "label": "金属", "label_en": "Metal" },
+
+    { "id": "craft", "label": "伝統工芸", "label_en": "Traditional crafts", "note": "経産大臣指定の伝統的工芸品と、その他の産地の工芸" },
+    { "id": "craft.ceramics", "label": "陶磁器", "label_en": "Ceramics" },
+    { "id": "craft.lacquer", "label": "漆", "label_en": "Lacquer" },
+    { "id": "craft.textile", "label": "織物・染物", "label_en": "Textiles" },
+    { "id": "craft.metalwork", "label": "金工", "label_en": "Metalwork" },
+    { "id": "craft.bamboo", "label": "竹工", "label_en": "Bamboo craft" },
+    { "id": "craft.woodwork", "label": "木工", "label_en": "Woodwork" },
+    { "id": "craft.paper", "label": "紙工", "label_en": "Paper craft" },
+
+    { "id": "new-material", "label": "新素材", "label_en": "New materials", "note": "研究・量産化が進む素材" },
+    { "id": "new-material.bio-based", "label": "生物由来", "label_en": "Bio-based" },
+    { "id": "new-material.composite", "label": "複合材", "label_en": "Composites" },
+    { "id": "new-material.recycled", "label": "再生素材", "label_en": "Recycled" },
+
+    { "id": "manufacturing", "label": "製造技術", "label_en": "Manufacturing techniques", "note": "町工場・産地の加工の技" },
+    { "id": "manufacturing.forming", "label": "塑性加工（絞り・プレス）", "label_en": "Forming" },
+    { "id": "manufacturing.casting", "label": "鋳造", "label_en": "Casting" },
+    { "id": "manufacturing.forging", "label": "鍛造", "label_en": "Forging" },
+    { "id": "manufacturing.joinery", "label": "木組み・継手", "label_en": "Joinery" },
+    { "id": "manufacturing.surface-finishing", "label": "表面の仕上げ", "label_en": "Surface finishing" },
+
+    { "id": "agri-food", "label": "農業・食料", "label_en": "Agriculture and food", "note": "産地の農産物・発酵・加工食品。食品は国ごとの規制の確認が要る" },
+    { "id": "agri-food.industrial-crop", "label": "工芸作物", "label_en": "Industrial crops", "note": "い草・楮・漆など、素材の元になる作物" },
+    { "id": "agri-food.produce", "label": "農産物", "label_en": "Produce" },
+    { "id": "agri-food.fermentation", "label": "発酵", "label_en": "Fermentation" },
+    { "id": "agri-food.seafood", "label": "水産", "label_en": "Seafood" },
+
+    { "id": "product", "label": "日本のプロダクト", "label_en": "Japanese products", "note": "素材と技術から生まれた製品" },
+    { "id": "product.tableware", "label": "器・食卓", "label_en": "Tableware" },
+    { "id": "product.tools", "label": "道具・刃物", "label_en": "Tools and blades" },
+    { "id": "product.furniture", "label": "家具・照明", "label_en": "Furniture and lighting" }
+  ],
+  "maker_kinds": [
+    { "id": "organization", "label": "組合・団体", "label_en": "Association" },
+    { "id": "company", "label": "メーカー", "label_en": "Manufacturer" },
+    { "id": "workshop", "label": "工房", "label_en": "Workshop" },
+    { "id": "farm", "label": "農家・生産者団体", "label_en": "Farm / growers" },
+    { "id": "architect", "label": "建築家・設計事務所", "label_en": "Architect" }
+  ]
+}

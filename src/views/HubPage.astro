@@ -1,0 +1,26 @@
+---
+// 作り手・産地のページ＝その作り手・産地の素材の一覧。作り手は公開の事業者名だけ（個人の職人名は持たない）。
+import Base from '../layouts/Base.astro';
+import DataTable from '../components/DataTable.astro';
+import CorrectionLink from '../components/CorrectionLink.astro';
+import { L, localePath, type Lang } from '../i18n/ui';
+import { entityName, linked, val, type Entity } from '../lib/data';
+interface Props { lang: Lang; entity: Entity; kind: 'makers' | 'regions' }
+const { lang, entity: e, kind } = Astro.props;
+const name = entityName(e, lang);
+const mats = linked(e, { type: kind === 'makers' ? 'made_by' : 'produced_in', dir: 'in' });
+const official = (e.attributes.official_url as string) || val(e, 'official_site', lang);
+---
+<Base lang={lang} title={name} noindex={mats.length < 2}>
+  <p class="crumbs"><a href={localePath(lang, `/${kind}/`)}>{kind === 'makers' ? L(lang, '作り手', 'Makers') : L(lang, '産地', 'Regions')}</a></p>
+  <h1>{name}</h1>
+  {lang === 'en' ? <p class="muted" lang="ja">{e.name}</p> : e.name_en && <p class="muted" lang="en">{e.name_en}</p>}
+  {official && <p><a href={official} rel="nofollow noopener noreferrer" target="_blank">{L(lang, '公式サイト', 'Official site')}（{new URL(official).hostname}）</a></p>}
+  <h2>{L(lang, `素材（${mats.length}）`, `Materials (${mats.length})`)}</h2>
+  <ul class="list-plain">
+    {mats.map((m) => <li><a class="title" href={localePath(lang, `/materials/${m.id}/`)}>{m.entity ? entityName(m.entity, lang) : m.id}</a>{m.entity && <div>{val(m.entity, 'feature', lang)}</div>}
+      {m.rel.confidence !== 'fact' && <div class="muted">{L(lang, 'つながりは推定（人の確認前）', 'Link is an estimate (unreviewed)')}</div>}</li>)}
+  </ul>
+  {e.claims.length > 0 && <><h2>{L(lang, 'データと出典', 'Data and sources')}</h2><DataTable lang={lang} entity={e} /></>}
+  {kind === 'makers' && <CorrectionLink lang={lang} id={e.id} name={name} />}
+</Base>

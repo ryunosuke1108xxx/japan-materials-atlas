@@ -1,0 +1,295 @@
+{
+  "draft_version": 1,
+  "generated_by": "ai",
+  "generated_at": "2026-12-09T00:00:00Z",
+  "raw_files": [],
+  "$comment": "共有データ（宿と素材のつながり）。起点は architect-stays-japan。宿は名前だけを持つ（詳しいデータは宿のDB側）。",
+  "entity_types": [
+    {
+      "type": "stay",
+      "label": "宿",
+      "label_en": "Stay",
+      "description": "旅館・ホテル・1棟貸しなど"
+    }
+  ],
+  "sources": [
+    {
+      "ref": "s1",
+      "url": "https://www.value-press.com/pressrelease/166369",
+      "title": "日本旅館『星のや東京』が7月20日開業（プレスリリース）",
+      "publisher": "星野リゾート",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s2",
+      "url": "https://madamefigaro.jp/lifestyle/191104-amankyoto/",
+      "title": "森の庭とモダン建築の融合、アマン京都がついに誕生！",
+      "publisher": "madame FIGARO.jp",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s3",
+      "url": "https://www.kateigaho.com/travel/local/68549",
+      "title": "京都で静寂の森に包まれて。アマン京都を徹底取材",
+      "publisher": "家庭画報.com",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s4",
+      "url": "https://jp.toto.com/tsushin/2017_newyear/case01.htm",
+      "title": "書院と数寄屋、そして吉村建築から飛翔する",
+      "publisher": "TOTO通信",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s5",
+      "url": "https://shiroiya.com/",
+      "title": "白井屋ホテル 公式サイト",
+      "publisher": "白井屋ホテル",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s6",
+      "url": "https://www.designboom.com/architecture/sanu-timber-cabins-rural-sites-japan-12-19-2021/",
+      "title": "SANU timber cabins in rural sites (2021-12-19)",
+      "publisher": "designboom",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    },
+    {
+      "ref": "s7",
+      "url": "https://kkaa.co.jp/en/project/snow-peak-field-suite-spa/",
+      "title": "Snowpeak Field Suite Spa Headquarters",
+      "publisher": "Kengo Kuma and Associates",
+      "fetched_at": "2026-12-09T00:00:00Z",
+      "license_note": "参照のみ（事実の要点だけを載せる）"
+    }
+  ],
+  "entities": [
+    {
+      "id": "hoshinoya-tokyo",
+      "type": "stay",
+      "name": "星のや東京",
+      "name_en": "HOSHINOYA Tokyo",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "hoshinoya-karuizawa",
+      "type": "stay",
+      "name": "星のや軽井沢",
+      "name_en": "HOSHINOYA Karuizawa",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "hoshinoya-fuji",
+      "type": "stay",
+      "name": "星のや富士",
+      "name_en": "HOSHINOYA Fuji",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "aman-tokyo",
+      "type": "stay",
+      "name": "アマン東京",
+      "name_en": "Aman Tokyo",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "aman-kyoto",
+      "type": "stay",
+      "name": "アマン京都",
+      "name_en": "Aman Kyoto",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "amanemu",
+      "type": "stay",
+      "name": "アマネム",
+      "name_en": "Amanemu",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "benesse-house",
+      "type": "stay",
+      "name": "ベネッセハウス",
+      "name_en": "Benesse House",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "setouchi-retreat-aonagi",
+      "type": "stay",
+      "name": "瀬戸内リトリート青凪",
+      "name_en": "Setouchi Retreat Aonagi",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "tawaraya",
+      "type": "stay",
+      "name": "俵屋旅館",
+      "name_en": "Tawaraya Ryokan",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "ace-hotel-kyoto",
+      "type": "stay",
+      "name": "エースホテル京都",
+      "name_en": "Ace Hotel Kyoto",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "garden-terrace-nagasaki",
+      "type": "stay",
+      "name": "ガーデンテラス長崎ホテル＆リゾート",
+      "name_en": "Garden Terrace Nagasaki Hotel & Resort",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "shiroiya-hotel",
+      "type": "stay",
+      "name": "白井屋ホテル",
+      "name_en": "SHIROIYA HOTEL",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "hotel-k5",
+      "type": "stay",
+      "name": "HOTEL K5",
+      "name_en": "HOTEL K5",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "log-onomichi",
+      "type": "stay",
+      "name": "LOG",
+      "name_en": "LOG (Lantern Onomichi Garden)",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "onomichi-u2",
+      "type": "stay",
+      "name": "ONOMICHI U2",
+      "name_en": "ONOMICHI U2",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "sanu-cabin",
+      "type": "stay",
+      "name": "SANU CABIN",
+      "name_en": "SANU CABIN",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "snowpeak-field-suite-spa-hq",
+      "type": "stay",
+      "name": "Snow Peak FIELD SUITE SPA HEADQUARTERS",
+      "name_en": "Snow Peak FIELD SUITE SPA HEADQUARTERS",
+      "aliases": [],
+      "attributes": {}
+    },
+    {
+      "id": "zaborin",
+      "type": "stay",
+      "name": "坐忘林",
+      "name_en": "Zaborin",
+      "aliases": [],
+      "attributes": {}
+    }
+  ],
+  "claims": [],
+  "relations": [
+    {
+      "ref": "r1",
+      "from_id": "hoshinoya-tokyo",
+      "to_id": "igusa",
+      "type": "uses_material",
+      "source_ref": "s1",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r2",
+      "from_id": "hoshinoya-tokyo",
+      "to_id": "bamboo",
+      "type": "uses_material",
+      "source_ref": "s1",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r3",
+      "from_id": "aman-kyoto",
+      "to_id": "hinoki",
+      "type": "uses_material",
+      "source_ref": "s2",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r4",
+      "from_id": "aman-kyoto",
+      "to_id": "igusa",
+      "type": "uses_material",
+      "source_ref": "s3",
+      "confidence": "estimate"
+    },
+    {
+      "ref": "r5",
+      "from_id": "tawaraya",
+      "to_id": "sugi",
+      "type": "uses_material",
+      "source_ref": "s4",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r6",
+      "from_id": "tawaraya",
+      "to_id": "bamboo",
+      "type": "uses_material",
+      "source_ref": "s4",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r7",
+      "from_id": "shiroiya-hotel",
+      "to_id": "hinoki",
+      "type": "uses_material",
+      "source_ref": "s5",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r8",
+      "from_id": "sanu-cabin",
+      "to_id": "sugi",
+      "type": "uses_material",
+      "source_ref": "s6",
+      "confidence": "fact"
+    },
+    {
+      "ref": "r9",
+      "from_id": "snowpeak-field-suite-spa-hq",
+      "to_id": "tsuchikabe",
+      "type": "uses_material",
+      "source_ref": "s7",
+      "confidence": "estimate"
+    }
+  ],
+  "events": []
+}

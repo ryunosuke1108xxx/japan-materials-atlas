@@ -1,0 +1,14 @@
+---
+// 提携（アフィリエイト）リンクの部品。有効時は必ず「PR」表記と rel="sponsored" を付ける（ステマ規制）。
+// 無効の間は href（提携でない普通のURL）を出す。提携URLは affiliateHref に入れておく。
+import { site } from '../site.config.mjs';
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; href: string; affiliateHref?: string }
+const { lang, href, affiliateHref } = Astro.props;
+const on = site.affiliate.enabled && affiliateHref;
+---
+{on ? (
+  <a href={affiliateHref} rel="sponsored nofollow noopener" target="_blank" data-affiliate="1"><slot /></a><span class="badge">{t(lang, 'pr')}</span>
+) : (
+  <a href={href} rel="noopener" target="_blank"><slot /></a>
+)}

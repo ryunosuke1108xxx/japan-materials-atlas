@@ -1,0 +1,34 @@
+{
+  "name": "japan-materials-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/db-export.mjs --mode preview --keep-if-missing && astro dev --port 4431",
+    "build": "node scripts/db-export.mjs --mode strict && astro build && node scripts/quality/check.mjs",
+    "preview": "astro preview --port 4431",
+    "db:init": "wrangler d1 execute DB --local --file db/schema.sql",
+    "db:export": "node scripts/db-export.mjs --mode preview",
+    "db:export:strict": "node scripts/db-export.mjs --mode strict",
+    "quality": "node scripts/quality/check.mjs",
+    "quality:links": "node scripts/quality/check-links.mjs",
+    "collect": "node collector/fetch.mjs",
+    "validate": "node collector/validate.mjs",
+    "review": "node collector/review.mjs",
+    "ingest": "node collector/ingest.mjs",
+    "demo:seed": "node collector/validate.mjs collector/examples/draft.example.json && node collector/ingest.mjs staging/validated/draft.example.json --reviewer demo --include-unreviewed",
+    "db:seed": "node scripts/seed-local.mjs",
+    "sync:shared": "node scripts/sync-shared.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "mcp:install": "npm --prefix mcp install",
+    "mcp:dev": "npm --prefix mcp run dev"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "wrangler": "^4.172.1"
+  }
+}

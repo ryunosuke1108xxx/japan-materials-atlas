@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { L, localePath, type Lang } from '../i18n/ui';
+import { byType, entityName, linked } from '../lib/data';
+interface Props { lang: Lang; kind: 'makers' | 'regions' }
+const { lang, kind } = Astro.props;
+const type = kind === 'makers' ? 'maker' : 'region';
+const rel = kind === 'makers' ? 'made_by' : 'produced_in';
+const rows = byType(type).map((e) => ({ e, n: linked(e, { type: rel, dir: 'in' }).length })).filter((r) => r.n > 0).sort((a, b) => b.n - a.n || entityName(a.e, lang).localeCompare(entityName(b.e, lang), lang));
+const title = kind === 'makers' ? L(lang, '作り手', 'Makers') : L(lang, '産地', 'Regions');
+---
+<Base lang={lang} title={title}>
+  <h1>{title}</h1>
+  <p class="lede">{kind === 'makers'
+    ? L(lang, '素材カードの出典に出てくる組合・メーカー・工房。公開されている事業者名だけを載せます。', 'Associations, manufacturers and workshops named in the card sources. Only public business names are listed.')
+    : L(lang, '素材の産地（都道府県）。', 'Where the materials come from (by prefecture).')}</p>
+  <ul class="index">
+    {rows.map((r) => <li><a href={localePath(lang, `/${kind}/${r.e.id}/`)}>{entityName(r.e, lang)}</a><span class="n">{r.n}</span></li>)}
+  </ul>
+</Base>
+<style>
+  .index { list-style: none; padding: 0; margin: 0; columns: 2 320px; column-gap: 40px; }
+  .index li { break-inside: avoid; display: flex; gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .index a { font-family: var(--serif); font-size: 17px; font-weight: 600; }
+  .n { margin-left: auto; font-size: 14px; color: var(--muted); }
+</style>

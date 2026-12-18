@@ -1,0 +1,62 @@
+---
+// 素材カード。英語が主。性能の数字は出典の記載の転記だけ（AIに作文させない）。写真は載せない。
+import Base from '../layouts/Base.astro';
+import Facts from '../components/Facts.astro';
+import DataTable from '../components/DataTable.astro';
+import CorrectionLink from '../components/CorrectionLink.astro';
+import { L, localePath, type Lang } from '../i18n/ui';
+import { entityName, linked, val, refName, hasUnchecked, lastChecked, type Entity } from '../lib/data';
+import { nodeLabel, categoryOf, alsoIn } from '../lib/taxonomy';
+import { isPerf } from '../lib/fields';
+interface Props { lang: Lang; entity: Entity }
+const { lang, entity: e } = Astro.props;
+const name = entityName(e, lang);
+const other = lang === 'en' ? e.name : e.name_en;
+const regions = linked(e, { type: 'produced_in', dir: 'out' });
+const makers = linked(e, { type: 'made_by', dir: 'out' });
+const stays = linked(e, { type: 'uses_material', dir: 'in' });
+const cat = categoryOf(e);
+const cats = [cat, ...alsoIn(e)];
+const catLink = (id: string) => ({ href: localePath(lang, `/categories/${id.replace('.', '/')}/`), text: id.split('.').map((_, i, a) => nodeLabel(a.slice(0, i + 1).join('.'), lang)).join(' › ') });
+const hasPerf = e.claims.some((c) => isPerf(c.field));
+const designation = val(e, 'traditional_craft_designation', lang);
+const jsonLd = { '@context': 'https://schema.org', '@type': 'Thing', name, alternateName: other ?? undefined, url: new URL(localePath(lang, `/materials/${e.id}/`), Astro.site).href, identifier: e.id };
+---
+<Base lang={lang} title={name} description={val(e, 'feature', lang)?.slice(0, 150)}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <p class="crumbs"><a href={catLink(cat).href}>{catLink(cat).text}</a></p>
+  <h1>{name}</h1>
+  {other && <p class="other" lang={lang === 'en' ? 'ja' : 'en'}>{other}</p>}
+  {hasUnchecked(e) && <p class="draft">{L(lang, 'AIの下書き（人の確認前）です。出典で確かめるまで公開しません。', 'AI draft — not yet checked by a person. Not published until verified against the sources.')}</p>}
+  <p class="lede">{val(e, 'feature', lang)}</p>
+
+  <Facts items={[
+    { label: L(lang, '産地', 'Origin'), text: regions.length ? null : val(e, 'origin_region', lang), links: regions.map((r) => ({ href: localePath(lang, `/regions/${r.id}/`), text: refName(r.id, lang) })) },
+    { label: L(lang, '作り手・組合', 'Makers'), links: makers.map((m) => ({ href: localePath(lang, `/makers/${m.id}/`), text: refName(m.id, lang) })) },
+    { label: L(lang, '用途', 'Uses'), text: val(e, 'uses', lang) },
+    { label: L(lang, '伝統的工芸品の指定', 'Designated traditional craft'), text: designation ? L(lang, `${designation}年 経済産業大臣指定`, `Since ${designation} (METI)`) : null },
+    { label: L(lang, '分類', 'Classified under'), links: cats.map(catLink) },
+  ]} />
+
+  {hasPerf && (
+    <>
+      <h2>{L(lang, '性能（出典の記載のまま）', 'Performance (as stated by the source)')}</h2>
+      <p class="muted">{L(lang, '数字と単位は出典の記載を写したものです。計算や言い換えはしていません。設計に使う前に、メーカーの最新の技術資料で確かめてください。', 'Figures and units are copied from the source without calculation or rewording. Confirm with the maker’s current technical data before specifying.')}</p>
+      <DataTable lang={lang} entity={e} only={isPerf} />
+    </>
+  )}
+
+  <h2>{L(lang, `使われている建物（${stays.length}）`, `Used in (${stays.length})`)}</h2>
+  {stays.length === 0
+    ? <p class="muted">{L(lang, 'まだ実例をつないでいません。', 'No examples linked yet.')}</p>
+    : <ul class="list-plain">{stays.map((s) => <li><span class="title">{refName(s.id, lang)}</span> <span class="muted">{L(lang, '宿', 'stay')}{s.rel.confidence !== 'fact' && L(lang, '・出典の記述からの推定', ' · inferred from source')}</span></li>)}</ul>}
+  {stays.length > 0 && <p class="muted">{L(lang, '宿の詳しいデータは姉妹サイト「建築家でたどる宿」（準備中）にあります。', 'Details for each stay live on the sister site Architect Stays Japan (in preparation).')}</p>}
+
+  <h2>{L(lang, 'すべてのデータと出典', 'All data and sources')}</h2>
+  <DataTable lang={lang} entity={e} only={(f) => !isPerf(f)} />
+  <p class="muted">{L(lang, '最終確認日', 'Last checked')}: {lastChecked(e)}・{L(lang, '製品写真は載せていません。', 'We do not publish product photos.')}</p>
+  <CorrectionLink lang={lang} id={e.id} name={name} />
+</Base>
+<style>
+  .other { font-family: var(--serif); font-size: 20px; margin: -4px 0 8px; }
+</style>

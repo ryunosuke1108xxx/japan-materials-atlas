@@ -1,0 +1,14 @@
+---
+// 訂正・追加の窓口への案内（窓口そのものは /contribute/。送信の仕組みはまだ無い）。
+import { L, localePath, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; id: string; name: string }
+const { lang, id, name } = Astro.props;
+---
+<aside class="correction" aria-label={L(lang, '訂正・追加', 'Corrections')}>
+  <p>{L(lang, `${name}の設計者・オーナー・作り手の方へ：誤りの訂正や、載っていない情報の追加を受け付ける予定です。掲載は無料です。`, `If you designed, run or made ${name}: we plan to accept corrections and additions here. Listing is free.`)}</p>
+  <a href={localePath(lang, `/contribute/?about=${id}`)}>{L(lang, '訂正・追加の窓口について', 'How corrections will work')}</a>
+</aside>
+<style>
+  .correction { margin-top: 48px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .correction p { margin: 0 0 4px; }
+</style>

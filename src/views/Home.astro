@@ -1,0 +1,55 @@
+---
+// トップ＝分類の木から素材を探す。いまカードがある枝だけを濃く、空の枝も「これから」として見せる（広げ先を示す）。
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config.mjs';
+import { L, localePath, type Lang } from '../i18n/ui';
+import { byType, entityName, val, linked, isPreview } from '../lib/data';
+import { topNodes, childrenOf, inNode, nodeLabel } from '../lib/taxonomy';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const name = lang === 'en' ? site.name_en : site.name;
+const mats = byType('material');
+const nodePath = (id: string) => localePath(lang, `/categories/${id.replace('.', '/')}/`);
+---
+<Base lang={lang} title={name}>
+  <h1>{name}</h1>
+  <p class="lede">{L(lang,
+    '日本の素材・工芸・新素材・製造技術・農産物と、それを作る組合・メーカー・工房を、出典つきでまとめていきます。性能の数字は出典の記載をそのまま写し、使われている宿の実例とつなげます。',
+    'An atlas of Japanese materials, crafts, new materials, manufacturing techniques and produce — and the associations, manufacturers and workshops behind them. Performance figures are copied exactly as the source states them, and linked to real buildings that use them.')}</p>
+  <p class="count"><strong>{mats.length}</strong> {L(lang, '枚の素材カード', 'material cards')}{isPreview && <span class="muted"> ・{L(lang, 'すべて人の確認前の下書き', 'all unreviewed drafts')}</span>}</p>
+
+  {topNodes.map((t) => {
+    const inTop = mats.filter((m) => inNode(m, t.id));
+    return (
+      <section class="branch">
+        <h2><a href={nodePath(t.id)}>{nodeLabel(t.id, lang)}</a> <span class="n">{inTop.length}</span></h2>
+        <ul class="kids">
+          {childrenOf(t.id).map((c) => {
+            const list = mats.filter((m) => inNode(m, c.id));
+            return (
+              <li class={list.length ? '' : 'empty'}>
+                <span class="kid">{nodeLabel(c.id, lang)}</span>
+                {list.length > 0
+                  ? <span class="cards">{list.map((m, i) => <>{i > 0 && <span aria-hidden="true">・</span>}<a href={localePath(lang, `/materials/${m.id}/`)}>{entityName(m, lang)}</a></>)}</span>
+                  : <span class="soon">{L(lang, 'これから', 'coming')}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    );
+  })}
+</Base>
+<style>
+  .count { margin: 12px 0 8px; }
+  .count strong { font-family: var(--serif); font-size: 22px; }
+  .branch h2 a { color: var(--fg); text-decoration: none; }
+  .branch h2 a:hover { color: var(--accent); text-decoration: underline; }
+  .n { font-family: var(--sans); font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .kids { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 32px; }
+  .kids li { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+  .kid { font-size: 13px; letter-spacing: 0.04em; color: var(--muted); }
+  .cards a { font-family: var(--serif); font-size: 17px; font-weight: 600; }
+  .empty .kid { color: var(--muted); }
+  .soon { font-size: 14px; color: var(--muted); }
+</style>

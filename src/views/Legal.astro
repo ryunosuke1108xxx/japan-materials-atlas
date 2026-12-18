@@ -1,0 +1,105 @@
+---
+// 法務ページの雛形。中身は site.config の設定（計測・広告・提携・販売の有無）に合わせて変わる。
+// 公開前に必ず運営者が読む（名義・連絡先が決まっていないうちは公開しない。品質チェック）。
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config.mjs';
+import { t, type Lang } from '../i18n/ui';
+export type Doc = 'about' | 'privacy' | 'external-transmission' | 'disclaimer' | 'tokushoho';
+interface Props { lang: Lang; doc: Doc }
+const { lang, doc } = Astro.props;
+const ja = lang === 'ja';
+const titleKey = ({ about: 'legal.about', privacy: 'legal.privacy', 'external-transmission': 'legal.external', disclaimer: 'legal.disclaimer', tokushoho: 'legal.tokushoho' } as const)[doc];
+const op = ja ? site.operator.name : site.operator.name_en;
+const contact = site.operator.contact_url;
+// 外部送信（電気通信事業法 第27条の12）の対象。設定で有効なものだけ並べる
+const transmissions = [
+  site.analytics.cfBeaconToken && {
+    name: 'Cloudflare Web Analytics', company: 'Cloudflare, Inc.',
+    data: ja ? '閲覧したページのURL、参照元、ブラウザの種類、画面の大きさ、読み込み時間（クッキーは使いません）' : 'Page URL, referrer, browser type, screen size and load timing (no cookies)',
+    purpose: ja ? 'アクセス数の把握とサイトの改善' : 'Measuring traffic and improving the site',
+    policy: 'https://www.cloudflare.com/privacypolicy/',
+  },
+  site.ads.enabled && {
+    name: 'Google AdSense', company: 'Google LLC',
+    data: ja ? '閲覧したページのURL、クッキー等の識別子、IPアドレス、ブラウザの情報' : 'Page URL, cookies or similar identifiers, IP address, browser information',
+    purpose: ja ? '広告の配信と効果測定' : 'Serving and measuring advertisements',
+    policy: 'https://policies.google.com/technologies/ads',
+  },
+  site.affiliate.enabled && {
+    name: ja ? '提携先（アフィリエイト）' : 'Affiliate partners', company: ja ? '各提携先（リンク先に記載）' : 'Each partner (see linked site)',
+    data: ja ? 'リンクをクリックしたこと、クッキー等の識別子' : 'Click on the link, cookies or similar identifiers',
+    purpose: ja ? '紹介による成果の計測' : 'Measuring referrals',
+    policy: '',
+  },
+].filter(Boolean) as { name: string; company: string; data: string; purpose: string; policy: string }[];
+---
+<Base lang={lang} title={t(lang, titleKey)} noindex={doc === 'tokushoho'}>
+  <h1>{t(lang, titleKey)}</h1>
+
+  {doc === 'about' && (
+    <dl>
+      <dt>{ja ? '運営者' : 'Operator'}</dt><dd>{op}</dd>
+      <dt>{ja ? 'お問い合わせ' : 'Contact'}</dt><dd>{contact ? <a href={contact}>{contact}</a> : (ja ? '（窓口を準備中）' : '(being prepared)')}</dd>
+      <dt>{ja ? 'このサイトについて' : 'About this site'}</dt><dd>{ja ? site.description : site.description_en}</dd>
+      <dt>{ja ? 'データの扱い' : 'Data policy'}</dt><dd>{t(lang, 'home.howto.body')}</dd>
+    </dl>
+  )}
+
+  {doc === 'privacy' && (ja ? (
+    <>
+      <p>{op}（以下「運営者」）は、本サイトでの個人情報の扱いを次のとおり定めます。</p>
+      <h2>1. 取得する情報</h2>
+      <p>本サイトは会員登録やログインの仕組みを持たず、氏名・住所・電話番号などを入力していただく画面はありません。お問い合わせをいただいた場合に限り、返信に必要な範囲の情報（返信先など）を受け取ります。</p>
+      <h2>2. アクセス情報</h2>
+      <p>{transmissions.length > 0 ? 'サイトの改善等のため、「外部送信について」に記載の外部サービスに閲覧情報が送られます。' : '現在、本サイトはアクセス解析・広告のための外部サービスを読み込んでいません。'}配信基盤（Cloudflare）は、安全な配信のために技術的な記録を一時的に保持することがあります。</p>
+      <h2>3. 利用目的</h2>
+      <p>お問い合わせへの返信、サイトの運営・改善、不正な利用への対応のために使います。</p>
+      <h2>4. 第三者への提供</h2>
+      <p>法令に基づく場合を除き、本人の同意なく第三者へ提供しません。</p>
+      <h2>5. 開示・訂正・削除</h2>
+      <p>ご本人からの開示・訂正・削除のご依頼には、お問い合わせ窓口から受け付け、法令に従って対応します。</p>
+      <h2>6. 改定</h2>
+      <p>内容を変更する場合は、このページで告知します。</p>
+    </>
+  ) : (
+    <>
+      <p>This site does not offer accounts or log-ins and does not ask you to enter your name, address or phone number. If you contact us, we receive only the information needed to reply.</p>
+      <p>{transmissions.length > 0 ? 'Some browsing information is sent to the external services listed on the "External data transmission" page.' : 'This site currently loads no third-party analytics or advertising services.'} Our hosting provider (Cloudflare) may keep technical logs temporarily for secure delivery.</p>
+      <p>We use information only to reply to inquiries, operate and improve the site, and prevent abuse. We do not provide it to third parties without consent except where required by law. Requests for disclosure, correction or deletion can be made through the contact page.</p>
+    </>
+  ))}
+
+  {doc === 'external-transmission' && (
+    <>
+      <p>{ja ? '電気通信事業法 第27条の12（外部送信規律）に基づき、本サイトが利用者の端末から外部へ送信させる情報を公表します。' : 'Information sent from your device to third parties when you use this site.'}</p>
+      {transmissions.length === 0 ? (
+        <p>{ja ? '現在、本サイトは利用者の端末から外部のサービスへ情報を送信させる仕組み（アクセス解析・広告・提携リンクの計測）を使っていません。' : 'This site currently sends no information from your device to third-party services.'}</p>
+      ) : (
+        <div class="table-scroll"><table>
+          <thead><tr><th>{ja ? 'サービス' : 'Service'}</th><th>{ja ? '提供者' : 'Provider'}</th><th>{ja ? '送信される情報' : 'Data'}</th><th>{ja ? '目的' : 'Purpose'}</th><th>{ja ? '提供者の方針' : 'Policy'}</th></tr></thead>
+          <tbody>{transmissions.map((x) => (<tr><td>{x.name}</td><td>{x.company}</td><td>{x.data}</td><td>{x.purpose}</td><td>{x.policy ? <a href={x.policy} rel="noopener">{x.policy}</a> : '—'}</td></tr>))}</tbody>
+        </table></div>
+      )}
+    </>
+  )}
+
+  {doc === 'disclaimer' && (ja ? (
+    <>
+      <p>本サイトの情報は、記載した出典をもとに、記載した確認日の時点で確かめたものです。出典側の更新により、現在の内容と異なる場合があります。</p>
+      <p>「推定」「推測」と表示した値は、出典の数字からの計算やこちらの見立てを含みます。判断の際は必ず出典をご確認ください。</p>
+      <p>本サイトの情報を利用して生じた損害について、運営者は責任を負いかねます。誤りにお気づきの場合は、お問い合わせからお知らせください。</p>
+      <p>本サイトには、出典の確認のためのリンクを含みます。リンク先の内容は各運営者の責任で提供されています。{site.affiliate.enabled && '一部のリンクは提携（アフィリエイト）リンクで、「PR」と表示しています。'}</p>
+    </>
+  ) : (
+    <>
+      <p>Information on this site was checked against the cited sources on the stated dates and may have changed since. Values labelled "estimate" or "speculation" include calculations or our own judgement; please verify with the source before relying on them.</p>
+      <p>The operator accepts no liability for damages arising from use of this information. Please report errors via the contact page.{site.affiliate.enabled && ' Some links are affiliate links and are marked "Ad".'}</p>
+    </>
+  ))}
+
+  {doc === 'tokushoho' && (
+    <>
+      <p>{ja ? '（雛形）有料の販売・申込を受ける場合に記載します。販売事業者名・所在地・電話番号・販売価格・支払方法・引渡時期・返品の扱い等。所在地・電話番号は「請求があれば遅滞なく開示」とする方式を検討（品質チェック）。公開前に運営者が記入・確認する。' : '(Template) Required only when selling directly.'}</p>
+    </>
+  )}
+</Base>

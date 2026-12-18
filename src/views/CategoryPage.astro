@@ -1,0 +1,28 @@
+---
+// 分類の枝のページ。その枝（と下位）の素材の一覧。
+import Base from '../layouts/Base.astro';
+import { L, localePath, type Lang } from '../i18n/ui';
+import { byType, entityName, val } from '../lib/data';
+import { getNode, childrenOf, inNode, nodeLabel } from '../lib/taxonomy';
+interface Props { lang: Lang; node: string }
+const { lang, node } = Astro.props;
+const n = getNode(node)!;
+const title = node.split('.').map((_, i, a) => nodeLabel(a.slice(0, i + 1).join('.'), lang)).join(' › ');
+const mats = byType('material').filter((m) => inNode(m, node));
+const kids = childrenOf(node);
+const href = (id: string) => localePath(lang, `/categories/${id.replace('.', '/')}/`);
+const parent = node.includes('.') ? node.split('.')[0] : null;
+---
+<Base lang={lang} title={title} noindex={mats.length < 3}>
+  <p class="crumbs"><a href={localePath(lang, '/')}>{L(lang, '分類', 'Browse')}</a>{parent && <> ／ <a href={href(parent)}>{nodeLabel(parent, lang)}</a></>}</p>
+  <h1>{lang === 'en' ? n.label_en : n.label}</h1>
+  {kids.length > 0 && <p class="kids">{kids.map((k, i) => <>{i > 0 && '・'}<a href={href(k.id)}>{nodeLabel(k.id, lang)}</a></>)}</p>}
+  {mats.length === 0 ? <p class="muted">{L(lang, 'この枝のカードはこれから作ります。', 'Cards for this branch are coming.')}</p> : (
+    <ul class="list-plain">
+      {mats.map((m) => (
+        <li><a class="title" href={localePath(lang, `/materials/${m.id}/`)}>{entityName(m, lang)}</a><div>{val(m, 'feature', lang)}</div></li>
+      ))}
+    </ul>
+  )}
+</Base>
+<style>.kids { font-size: 15px; }</style>

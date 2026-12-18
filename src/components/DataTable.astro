@@ -1,0 +1,49 @@
+---
+// 1つの実体の値を、出典・確かさ・確認日つきで並べる表。表示言語に合う値を1つずつ選ぶ。
+import SourceLink from './SourceLink.astro';
+import ClaimBadges from './ClaimBadges.astro';
+import { t, type Lang } from '../i18n/ui';
+import { fieldLabel, showValue } from '../lib/fields';
+import type { Entity, Claim } from '../lib/data';
+interface Props { lang: Lang; entity: Entity; only?: (field: string) => boolean; caption?: string }
+const { lang, entity, only, caption } = Astro.props;
+const byField = new Map<string, Claim[]>();
+for (const c of entity.claims) {
+  if (only && !only(c.field)) continue;
+  if (!byField.has(c.field)) byField.set(c.field, []);
+  byField.get(c.field)!.push(c);
+}
+const rank = (c: Claim) => (c.lang === lang ? 0 : c.lang === 'und' ? 1 : c.lang === 'ja' ? 2 : 3);
+const rows = [...byField].map(([field, cs]) => cs.sort((a, b) => rank(a) - rank(b))[0]!);
+const isUrl = (v: string) => /^https?:\/\//.test(v);
+---
+{rows.length > 0 && (
+  <div class="table-scroll">
+    <table class="data">
+      {caption && <caption>{caption}</caption>}
+      <thead><tr><th scope="col">{t(lang, 'entity.field')}</th><th scope="col">{t(lang, 'entity.value')}</th><th scope="col">{t(lang, 'entity.confidence')}</th><th scope="col">{t(lang, 'entity.source')}</th><th scope="col">{t(lang, 'entity.checked')}</th></tr></thead>
+      <tbody>
+        {rows.map((c) => (
+          <tr data-claim-id={c.id}>
+            <th scope="row">{fieldLabel(c.field, lang)}</th>
+            <td data-label={t(lang, 'entity.value')}>{isUrl(c.value) ? <a href={c.value} rel="nofollow noopener noreferrer" target="_blank">{new URL(c.value).hostname}</a> : <>{showValue(c.field, c.value, lang)}{c.unit ? ` ${c.unit}` : ''}</>}</td>
+            <td data-label={t(lang, 'entity.confidence')}><ClaimBadges lang={lang} confidence={c.confidence} drafted_by={c.drafted_by} checked_by={c.checked_by} /></td>
+            <td data-label={t(lang, 'entity.source')}><SourceLink url={c.source_url} title={c.source_title} publisher={c.source_publisher} /></td>
+            <td data-label={t(lang, 'entity.checked')}><time datetime={c.checked_at}>{c.checked_at}</time></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+<style>
+  /* スマホでは表を縦に積む（横スクロールさせない） */
+  @media (max-width: 720px) {
+    table.data thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    table.data, table.data tbody, table.data tr, table.data th, table.data td { display: block; width: 100%; }
+    table.data tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    table.data th, table.data td { border: 0; padding: 2px 0; white-space: normal; }
+    table.data tbody th { font-size: 16px; padding-bottom: 4px; }
+    table.data td[data-label]::before { content: attr(data-label) "："; font-size: 13px; color: var(--muted); }
+  }
+</style>
